@@ -1,0 +1,11 @@
+{
+  "name": "store-first-launch",
+  "owner": { "name": "store-first-launch contributors" },
+  "plugins": [
+    {
+      "name": "store-first-launch",
+      "source": "./plugins/store-first-launch",
+      "description": "Claude in Chrome creates a new app on App Store Connect and Google Play and fills the first-launch web forms from a questionnaire; fastlane uploads the rest."
+    }
+  ]
+}

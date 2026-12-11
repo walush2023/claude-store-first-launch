@@ -1,0 +1,1435 @@
+{
+  "format": "store-first-launch-questionnaire/1",
+  "about": [
+    "Blank first-launch questionnaire. Fill only answer; leave the other fields as they are.",
+    "Single choice: answer is one string from options, copied exactly. Multiple choice: an array of strings. Text, url, email, phone: a string.",
+    "Questions with only_if are answered only when the condition holds; otherwise keep null. Questions with required false may stay null.",
+    "If you do not know an answer, keep null. Do not guess.",
+    "Check a filled file by loading it with Open JSON in questionnaire.html; red boxes are missing answers."
+  ],
+  "app": "",
+  "answers": [
+    {
+      "id": "app_name",
+      "section": "0. Basics",
+      "question": "App name",
+      "kind": "text",
+      "max_chars": 30,
+      "required": true,
+      "answer": null
+    },
+    {
+      "id": "slug",
+      "section": "0. Basics",
+      "question": "App slug (lowercase letters, digits, hyphens; used in file names)",
+      "kind": "text",
+      "required": true,
+      "answer": null
+    },
+    {
+      "id": "bundle_id",
+      "section": "0. Basics",
+      "question": "iOS bundle ID",
+      "kind": "text",
+      "required": true,
+      "answer": null
+    },
+    {
+      "id": "package_name",
+      "section": "0. Basics",
+      "question": "Android package name",
+      "kind": "text",
+      "required": true,
+      "answer": null
+    },
+    {
+      "id": "sku",
+      "section": "0. Basics",
+      "question": "iOS SKU",
+      "kind": "text",
+      "required": true,
+      "answer": null
+    },
+    {
+      "id": "language",
+      "section": "0. Basics",
+      "question": "Primary language",
+      "kind": "single choice",
+      "options": [
+        "English",
+        "Traditional Chinese",
+        "Simplified Chinese",
+        "Japanese"
+      ],
+      "required": true,
+      "answer": null
+    },
+    {
+      "id": "app_or_game",
+      "section": "0. Basics",
+      "question": "App or game",
+      "kind": "single choice",
+      "options": [
+        "App",
+        "Game"
+      ],
+      "required": true,
+      "answer": null
+    },
+    {
+      "id": "price",
+      "section": "0. Basics",
+      "question": "Free or paid",
+      "kind": "single choice",
+      "options": [
+        "Free",
+        "Paid"
+      ],
+      "note": "On Play, a free app cannot become paid after release",
+      "required": true,
+      "answer": null
+    },
+    {
+      "id": "privacy_url",
+      "section": "0. Basics",
+      "question": "Privacy policy URL",
+      "kind": "url",
+      "note": "Required by both stores. A public https page (not a PDF) that says what data this app collects",
+      "required": true,
+      "answer": null
+    },
+    {
+      "id": "support_url",
+      "section": "0. Basics",
+      "question": "Support URL (iOS)",
+      "kind": "url",
+      "required": true,
+      "answer": null
+    },
+    {
+      "id": "marketing_url",
+      "section": "0. Basics",
+      "question": "Marketing URL",
+      "kind": "url",
+      "required": false,
+      "answer": null
+    },
+    {
+      "id": "terms_url",
+      "section": "0. Basics",
+      "question": "Terms of service URL (Play)",
+      "kind": "url",
+      "required": false,
+      "answer": null
+    },
+    {
+      "id": "copyright",
+      "section": "0. Basics",
+      "question": "Copyright (iOS)",
+      "kind": "text",
+      "note": "For example: 2026 Example Studio",
+      "required": true,
+      "answer": null
+    },
+    {
+      "id": "contact_email",
+      "section": "0. Basics",
+      "question": "Store contact email (Play, shown publicly)",
+      "kind": "email",
+      "required": true,
+      "answer": null
+    },
+    {
+      "id": "contact_phone",
+      "section": "0. Basics",
+      "question": "Store contact phone (with country code, e.g. +15555550100)",
+      "kind": "phone",
+      "required": false,
+      "answer": null
+    },
+    {
+      "id": "contact_website",
+      "section": "0. Basics",
+      "question": "Store contact website",
+      "kind": "url",
+      "required": false,
+      "answer": null
+    },
+    {
+      "id": "ios_category",
+      "section": "1. Category",
+      "question": "iOS primary category",
+      "kind": "single choice",
+      "options": [
+        "Books",
+        "Business",
+        "Developer Tools",
+        "Education",
+        "Entertainment",
+        "Finance",
+        "Food & Drink",
+        "Games",
+        "Graphics & Design",
+        "Health & Fitness",
+        "Lifestyle",
+        "Magazines & Newspapers",
+        "Medical",
+        "Music",
+        "Navigation",
+        "News",
+        "Photo & Video",
+        "Productivity",
+        "Reference",
+        "Shopping",
+        "Social Networking",
+        "Sports",
+        "Stickers",
+        "Travel",
+        "Utilities",
+        "Weather"
+      ],
+      "required": true,
+      "answer": null
+    },
+    {
+      "id": "ios_category_2",
+      "section": "1. Category",
+      "question": "iOS secondary category",
+      "kind": "single choice",
+      "options": [
+        "Books",
+        "Business",
+        "Developer Tools",
+        "Education",
+        "Entertainment",
+        "Finance",
+        "Food & Drink",
+        "Games",
+        "Graphics & Design",
+        "Health & Fitness",
+        "Lifestyle",
+        "Magazines & Newspapers",
+        "Medical",
+        "Music",
+        "Navigation",
+        "News",
+        "Photo & Video",
+        "Productivity",
+        "Reference",
+        "Shopping",
+        "Social Networking",
+        "Sports",
+        "Stickers",
+        "Travel",
+        "Utilities",
+        "Weather"
+      ],
+      "required": false,
+      "answer": null
+    },
+    {
+      "id": "play_category",
+      "section": "1. Category",
+      "question": "Play category",
+      "kind": "single choice",
+      "options": [
+        "Tools",
+        "Productivity",
+        "Education",
+        "Entertainment",
+        "Art & Design",
+        "Lifestyle",
+        "Photography",
+        "Business",
+        "Music & Audio",
+        "Social",
+        "Communication",
+        "Personalization",
+        "Game: Casual",
+        "Game: Puzzle",
+        "Game: Arcade",
+        "Game: Simulation",
+        "Game: Strategy",
+        "Game: Action",
+        "Game: Educational"
+      ],
+      "required": true,
+      "answer": null
+    },
+    {
+      "id": "external_marketing",
+      "section": "1. Category",
+      "question": "Allow Google to promote this app outside Google Play",
+      "kind": "single choice",
+      "options": [
+        "Yes",
+        "No"
+      ],
+      "required": true,
+      "answer": null
+    },
+    {
+      "id": "ios_subtitle",
+      "section": "2. Store text",
+      "question": "iOS subtitle",
+      "kind": "text",
+      "max_chars": 30,
+      "required": false,
+      "answer": null
+    },
+    {
+      "id": "ios_promo",
+      "section": "2. Store text",
+      "question": "iOS promotional text",
+      "kind": "text",
+      "max_chars": 170,
+      "required": false,
+      "answer": null
+    },
+    {
+      "id": "ios_keywords",
+      "section": "2. Store text",
+      "question": "iOS keywords (comma separated)",
+      "kind": "text",
+      "max_chars": 100,
+      "required": true,
+      "answer": null
+    },
+    {
+      "id": "ios_description",
+      "section": "2. Store text",
+      "question": "iOS description",
+      "kind": "text",
+      "max_chars": 4000,
+      "required": true,
+      "answer": null
+    },
+    {
+      "id": "play_short",
+      "section": "2. Store text",
+      "question": "Play short description",
+      "kind": "text",
+      "max_chars": 80,
+      "required": true,
+      "answer": null
+    },
+    {
+      "id": "play_full",
+      "section": "2. Store text",
+      "question": "Play full description",
+      "kind": "text",
+      "max_chars": 4000,
+      "note": "Leave empty to use the iOS description",
+      "required": false,
+      "answer": null
+    },
+    {
+      "id": "assets_dir",
+      "section": "2. Store text",
+      "question": "Folder with screenshots and icons",
+      "kind": "text",
+      "note": "iOS: 1–10 per device size in ios/<device>/. Play: play/phone/ (2–8 shots), play/icon_512.png, play/feature_1024x500.png",
+      "required": true,
+      "answer": null
+    },
+    {
+      "id": "play_ads",
+      "section": "3. Play app content",
+      "question": "3.2 Ads: Does your app contain ads? (including ads served by third-party ad networks)",
+      "kind": "single choice",
+      "options": [
+        "Yes, my app contains ads",
+        "No, my app does not contain ads"
+      ],
+      "required": true,
+      "answer": null
+    },
+    {
+      "id": "play_restricted",
+      "section": "3. Play app content",
+      "question": "3.3 App access: Is any part of your app restricted?",
+      "kind": "single choice",
+      "options": [
+        "Yes",
+        "No"
+      ],
+      "note": "Yes: login, payment, invite code, PIN or 2-step verification, biometrics, or another device is needed. No: everything works without login or payment",
+      "required": true,
+      "answer": null
+    },
+    {
+      "id": "play_access_note",
+      "section": "3. Play app content",
+      "question": "Login instructions for reviewers (do not put usernames or passwords here; you will be asked for them at run time)",
+      "kind": "text",
+      "required": true,
+      "only_if": "when \"3.3 App access: Is any part of your app restricted?\" is \"Yes\"",
+      "answer": null
+    },
+    {
+      "id": "iarc_email",
+      "section": "3. Play app content",
+      "question": "3.4 Content rating: rating contact email",
+      "kind": "email",
+      "note": "The IARC questionnaire appears after accepting its terms. The questions below are a summary; the console wording wins",
+      "required": true,
+      "answer": null
+    },
+    {
+      "id": "iarc_type",
+      "section": "3. Play app content",
+      "question": "App category",
+      "kind": "single choice",
+      "options": [
+        "Game",
+        "Social or communication",
+        "All other app types"
+      ],
+      "required": true,
+      "answer": null
+    },
+    {
+      "id": "iarc_violence",
+      "section": "3. Play app content",
+      "question": "Violence",
+      "kind": "single choice",
+      "options": [
+        "None",
+        "Cartoon or fantasy",
+        "Realistic"
+      ],
+      "required": true,
+      "answer": null
+    },
+    {
+      "id": "iarc_fear",
+      "section": "3. Play app content",
+      "question": "Fear or horror",
+      "kind": "single choice",
+      "options": [
+        "Yes",
+        "No"
+      ],
+      "required": true,
+      "answer": null
+    },
+    {
+      "id": "iarc_sex",
+      "section": "3. Play app content",
+      "question": "Sexuality or nudity",
+      "kind": "single choice",
+      "options": [
+        "Yes",
+        "No"
+      ],
+      "required": true,
+      "answer": null
+    },
+    {
+      "id": "iarc_language",
+      "section": "3. Play app content",
+      "question": "Crude language or humor",
+      "kind": "single choice",
+      "options": [
+        "Yes",
+        "No"
+      ],
+      "required": true,
+      "answer": null
+    },
+    {
+      "id": "iarc_drugs",
+      "section": "3. Play app content",
+      "question": "Alcohol, tobacco or drugs",
+      "kind": "single choice",
+      "options": [
+        "Yes",
+        "No"
+      ],
+      "required": true,
+      "answer": null
+    },
+    {
+      "id": "iarc_gambling",
+      "section": "3. Play app content",
+      "question": "Simulated gambling",
+      "kind": "single choice",
+      "options": [
+        "Yes",
+        "No"
+      ],
+      "required": true,
+      "answer": null
+    },
+    {
+      "id": "iarc_interact",
+      "section": "3. Play app content",
+      "question": "Users can interact or share content",
+      "kind": "single choice",
+      "options": [
+        "Yes",
+        "No"
+      ],
+      "required": true,
+      "answer": null
+    },
+    {
+      "id": "iarc_location",
+      "section": "3. Play app content",
+      "question": "Shares the user's location with other users",
+      "kind": "single choice",
+      "options": [
+        "Yes",
+        "No"
+      ],
+      "required": true,
+      "answer": null
+    },
+    {
+      "id": "iarc_purchase",
+      "section": "3. Play app content",
+      "question": "Digital goods can be purchased",
+      "kind": "single choice",
+      "options": [
+        "Yes",
+        "No"
+      ],
+      "required": true,
+      "answer": null
+    },
+    {
+      "id": "iarc_web",
+      "section": "3. Play app content",
+      "question": "Unrestricted web browsing",
+      "kind": "single choice",
+      "options": [
+        "Yes",
+        "No"
+      ],
+      "required": true,
+      "answer": null
+    },
+    {
+      "id": "iarc_news",
+      "section": "3. Play app content",
+      "question": "Is this a news app",
+      "kind": "single choice",
+      "options": [
+        "Yes",
+        "No"
+      ],
+      "required": true,
+      "answer": null
+    },
+    {
+      "id": "audience_ages",
+      "section": "3. Play app content",
+      "question": "3.5 Target audience: target age groups (multiple)",
+      "kind": "multiple choice",
+      "options": [
+        "5 and under",
+        "6-8",
+        "9-12",
+        "13-15",
+        "16-17",
+        "18 and over"
+      ],
+      "required": true,
+      "answer": null
+    },
+    {
+      "id": "audience_appeal",
+      "section": "3. Play app content",
+      "question": "Could your store listing unintentionally appeal to children?",
+      "kind": "single choice",
+      "options": [
+        "Yes",
+        "No"
+      ],
+      "required": true,
+      "answer": null
+    },
+    {
+      "id": "ds_collect",
+      "section": "3. Play app content",
+      "question": "3.6 Data safety: Does your app collect or share any of the required user data types?",
+      "kind": "single choice",
+      "options": [
+        "Yes",
+        "No"
+      ],
+      "required": true,
+      "answer": null
+    },
+    {
+      "id": "ds_encrypted",
+      "section": "3. Play app content",
+      "question": "Is all of the user data collected by your app encrypted in transit?",
+      "kind": "single choice",
+      "options": [
+        "Yes",
+        "No"
+      ],
+      "required": true,
+      "only_if": "when \"3.6 Data safety: Does your app collect or share any of the required user data types?\" is \"Yes\"",
+      "answer": null
+    },
+    {
+      "id": "ds_accounts",
+      "section": "3. Play app content",
+      "question": "Which account creation methods does your app support? (multiple)",
+      "kind": "multiple choice",
+      "options": [
+        "Username and password",
+        "Username and other authentication",
+        "Username, password and other authentication",
+        "OAuth",
+        "Other",
+        "My app does not allow users to create an account"
+      ],
+      "required": true,
+      "only_if": "when \"3.6 Data safety: Does your app collect or share any of the required user data types?\" is \"Yes\"",
+      "answer": null
+    },
+    {
+      "id": "ds_delete_url",
+      "section": "3. Play app content",
+      "question": "Account deletion URL",
+      "kind": "url",
+      "required": true,
+      "only_if": "when \"Which account creation methods does your app support? (multiple)\" includes any account creation method",
+      "answer": null
+    },
+    {
+      "id": "ds_partial_delete",
+      "section": "3. Play app content",
+      "question": "Can users request that some or all of their data is deleted without deleting their account?",
+      "kind": "single choice",
+      "options": [
+        "Yes",
+        "No",
+        "No, but user data is automatically deleted within 90 days"
+      ],
+      "required": false,
+      "only_if": "when \"Which account creation methods does your app support? (multiple)\" includes any account creation method",
+      "answer": null
+    },
+    {
+      "id": "ds_types",
+      "section": "3. Play app content",
+      "question": "Which data is collected or shared? Tick a type, then fill its columns",
+      "kind": "data type table",
+      "data_types": [
+        "Approximate location",
+        "Precise location",
+        "Name",
+        "Email address",
+        "User IDs",
+        "Address",
+        "Phone number",
+        "Race and ethnicity",
+        "Political or religious beliefs",
+        "Sexual orientation",
+        "Other info",
+        "User payment info",
+        "Purchase history",
+        "Credit score",
+        "Other financial info",
+        "Health info",
+        "Fitness info",
+        "Emails",
+        "SMS or MMS",
+        "Other in-app messages",
+        "Photos",
+        "Videos",
+        "Voice or sound recordings",
+        "Music files",
+        "Other audio files",
+        "Files and docs",
+        "Calendar events",
+        "Contacts",
+        "App interactions",
+        "In-app search history",
+        "Installed apps",
+        "Other user-generated content",
+        "Other actions",
+        "Web browsing history",
+        "Crash logs",
+        "Diagnostics",
+        "Other app performance data",
+        "Device or other IDs"
+      ],
+      "columns": {
+        "collected_or_shared": {
+          "kind": "multiple choice",
+          "options": [
+            "Collected",
+            "Shared"
+          ]
+        },
+        "ephemeral": {
+          "kind": "single choice",
+          "options": [
+            "Yes",
+            "No"
+          ]
+        },
+        "required": {
+          "kind": "single choice",
+          "options": [
+            "Required",
+            "Optional"
+          ]
+        },
+        "purposes": {
+          "kind": "multiple choice",
+          "options": [
+            "App functionality",
+            "Analytics",
+            "Developer communications",
+            "Advertising or marketing",
+            "Fraud prevention, security, and compliance",
+            "Personalization",
+            "Account management"
+          ]
+        }
+      },
+      "answer_format": "{ \"<data type>\": { \"<column>\": value, ... } }, listing only the data types collected",
+      "required": true,
+      "only_if": "when \"3.6 Data safety: Does your app collect or share any of the required user data types?\" is \"Yes\"",
+      "answer": null
+    },
+    {
+      "id": "play_adid",
+      "section": "3. Play app content",
+      "question": "3.7 Advertising ID: Does your app use advertising ID? (count SDKs in your app that use it)",
+      "kind": "single choice",
+      "options": [
+        "Yes",
+        "No"
+      ],
+      "required": true,
+      "answer": null
+    },
+    {
+      "id": "play_adid_purposes",
+      "section": "3. Play app content",
+      "question": "Advertising ID purposes (multiple)",
+      "kind": "multiple choice",
+      "options": [
+        "App functionality",
+        "Analytics",
+        "Developer communications",
+        "Advertising or marketing",
+        "Fraud prevention, security, and compliance",
+        "Personalization",
+        "Account management"
+      ],
+      "required": true,
+      "only_if": "when \"3.7 Advertising ID: Does your app use advertising ID? (count SDKs in your app that use it)\" is \"Yes\"",
+      "answer": null
+    },
+    {
+      "id": "play_gov",
+      "section": "3. Play app content",
+      "question": "3.8 Government apps: Is your app developed by or on behalf of a government?",
+      "kind": "single choice",
+      "options": [
+        "Yes",
+        "No"
+      ],
+      "required": true,
+      "answer": null
+    },
+    {
+      "id": "play_finance",
+      "section": "3. Play app content",
+      "question": "3.9 Financial features (multiple)",
+      "kind": "multiple choice",
+      "options": [
+        "Personal loans (direct lending)",
+        "Loan facilitation",
+        "Payday loans",
+        "Banking services",
+        "Lines of credit",
+        "Earned wage access",
+        "Microfinance banking",
+        "Mobile payments and digital wallets",
+        "Money transfer and wire services",
+        "Purchase agreements",
+        "Rewards, points and miles",
+        "Buy now, pay later",
+        "Crypto wallets",
+        "Crypto exchanges",
+        "Tokenized digital assets (NFT) sales, trading and rewards",
+        "Stock trading and portfolio management",
+        "Crowdfunding and savings groups",
+        "Prediction markets",
+        "Credit monitoring and reporting",
+        "Financial advice",
+        "Insurance",
+        "Other",
+        "My app doesn't provide any financial features"
+      ],
+      "exclusive_option": "My app doesn't provide any financial features",
+      "required": true,
+      "answer": null
+    },
+    {
+      "id": "play_health",
+      "section": "3. Play app content",
+      "question": "3.10 Health features (multiple)",
+      "kind": "multiple choice",
+      "options": [
+        "Activity and fitness",
+        "Nutrition and weight management",
+        "Period tracking",
+        "Sleep management",
+        "Stress management, relaxation, mental acuity",
+        "Diseases and conditions management",
+        "Clinical decision support",
+        "Disease prevention and public health",
+        "Emergency and first aid",
+        "Healthcare services and management",
+        "Medical device apps",
+        "Mental and behavioral health",
+        "Medical reference and education",
+        "Medication and treatment management",
+        "Physical therapy and rehabilitation",
+        "Reproductive and sexual health",
+        "Research, clinical trials and patient communities",
+        "Other",
+        "My app does not have any health features"
+      ],
+      "exclusive_option": "My app does not have any health features",
+      "required": true,
+      "answer": null
+    },
+    {
+      "id": "play_trader",
+      "section": "3. Play app content",
+      "question": "3.11 Your Play developer account is declared as a trader. Does your trader status apply to this app?",
+      "kind": "single choice",
+      "options": [
+        "Yes, my trader status applies to this app",
+        "No, my trader status does not apply to this app"
+      ],
+      "required": true,
+      "answer": null
+    },
+    {
+      "id": "age_cap_0",
+      "section": "4. iOS age rating",
+      "question": "Step 1 features: Parental controls",
+      "kind": "single choice",
+      "options": [
+        "No",
+        "Yes"
+      ],
+      "required": true,
+      "answer": null
+    },
+    {
+      "id": "age_cap_1",
+      "section": "4. iOS age rating",
+      "question": "Step 1 features: Age assurance",
+      "kind": "single choice",
+      "options": [
+        "No",
+        "Yes"
+      ],
+      "required": true,
+      "answer": null
+    },
+    {
+      "id": "age_cap_2",
+      "section": "4. iOS age rating",
+      "question": "Step 1 features: Unrestricted web access",
+      "kind": "single choice",
+      "options": [
+        "No",
+        "Yes"
+      ],
+      "required": true,
+      "answer": null
+    },
+    {
+      "id": "age_cap_3",
+      "section": "4. iOS age rating",
+      "question": "Step 1 features: User-generated content",
+      "kind": "single choice",
+      "options": [
+        "No",
+        "Yes"
+      ],
+      "required": true,
+      "answer": null
+    },
+    {
+      "id": "age_cap_4",
+      "section": "4. iOS age rating",
+      "question": "Step 1 features: Social media",
+      "kind": "single choice",
+      "options": [
+        "No",
+        "Yes"
+      ],
+      "required": true,
+      "answer": null
+    },
+    {
+      "id": "age_cap_5",
+      "section": "4. iOS age rating",
+      "question": "Step 1 features: Social media disabled for users under 13",
+      "kind": "single choice",
+      "options": [
+        "No",
+        "Yes"
+      ],
+      "required": true,
+      "answer": null
+    },
+    {
+      "id": "age_cap_6",
+      "section": "4. iOS age rating",
+      "question": "Step 1 features: Messaging and chat",
+      "kind": "single choice",
+      "options": [
+        "No",
+        "Yes"
+      ],
+      "required": true,
+      "answer": null
+    },
+    {
+      "id": "age_cap_7",
+      "section": "4. iOS age rating",
+      "question": "Step 1 features: Location sharing",
+      "kind": "single choice",
+      "options": [
+        "No",
+        "Yes"
+      ],
+      "required": true,
+      "answer": null
+    },
+    {
+      "id": "age_cap_8",
+      "section": "4. iOS age rating",
+      "question": "Step 1 features: Advertising",
+      "kind": "single choice",
+      "options": [
+        "No",
+        "Yes"
+      ],
+      "required": true,
+      "answer": null
+    },
+    {
+      "id": "age_profanity",
+      "section": "4. iOS age rating",
+      "question": "Step 2 mature themes: profanity or crude humor",
+      "kind": "single choice",
+      "options": [
+        "None",
+        "Infrequent",
+        "Frequent"
+      ],
+      "required": true,
+      "answer": null
+    },
+    {
+      "id": "age_horror",
+      "section": "4. iOS age rating",
+      "question": "Horror or fear themes",
+      "kind": "single choice",
+      "options": [
+        "None",
+        "Infrequent",
+        "Frequent"
+      ],
+      "required": true,
+      "answer": null
+    },
+    {
+      "id": "age_drugs",
+      "section": "4. iOS age rating",
+      "question": "Alcohol, tobacco or drug use or references",
+      "kind": "single choice",
+      "options": [
+        "None",
+        "Infrequent",
+        "Frequent"
+      ],
+      "required": true,
+      "answer": null
+    },
+    {
+      "id": "age_dating",
+      "section": "4. iOS age rating",
+      "question": "Dating and relationships",
+      "kind": "single choice",
+      "options": [
+        "No",
+        "Yes"
+      ],
+      "required": true,
+      "answer": null
+    },
+    {
+      "id": "age_medical",
+      "section": "4. iOS age rating",
+      "question": "Step 3 medical or wellness: medical or treatment information",
+      "kind": "single choice",
+      "options": [
+        "None",
+        "Infrequent",
+        "Frequent"
+      ],
+      "required": true,
+      "answer": null
+    },
+    {
+      "id": "age_wellness",
+      "section": "4. iOS age rating",
+      "question": "Health or wellness topics",
+      "kind": "single choice",
+      "options": [
+        "No",
+        "Yes"
+      ],
+      "required": true,
+      "answer": null
+    },
+    {
+      "id": "age_suggestive",
+      "section": "4. iOS age rating",
+      "question": "Step 4 sexuality or nudity: mature or suggestive themes",
+      "kind": "single choice",
+      "options": [
+        "None",
+        "Infrequent",
+        "Frequent"
+      ],
+      "required": true,
+      "answer": null
+    },
+    {
+      "id": "age_sexual",
+      "section": "4. iOS age rating",
+      "question": "Sexual content or nudity",
+      "kind": "single choice",
+      "options": [
+        "None",
+        "Infrequent",
+        "Frequent"
+      ],
+      "required": true,
+      "answer": null
+    },
+    {
+      "id": "age_explicit",
+      "section": "4. iOS age rating",
+      "question": "Graphic sexual content and nudity",
+      "kind": "single choice",
+      "options": [
+        "None",
+        "Infrequent",
+        "Frequent"
+      ],
+      "required": true,
+      "answer": null
+    },
+    {
+      "id": "age_cartoon_violence",
+      "section": "4. iOS age rating",
+      "question": "Step 5 violence: cartoon or fantasy violence",
+      "kind": "single choice",
+      "options": [
+        "None",
+        "Infrequent",
+        "Frequent"
+      ],
+      "required": true,
+      "answer": null
+    },
+    {
+      "id": "age_real_violence",
+      "section": "4. iOS age rating",
+      "question": "Realistic violence",
+      "kind": "single choice",
+      "options": [
+        "None",
+        "Infrequent",
+        "Frequent"
+      ],
+      "required": true,
+      "answer": null
+    },
+    {
+      "id": "age_graphic_violence",
+      "section": "4. iOS age rating",
+      "question": "Prolonged graphic or sadistic realistic violence",
+      "kind": "single choice",
+      "options": [
+        "None",
+        "Infrequent",
+        "Frequent"
+      ],
+      "required": true,
+      "answer": null
+    },
+    {
+      "id": "age_weapons",
+      "section": "4. iOS age rating",
+      "question": "Guns or other weapons",
+      "kind": "single choice",
+      "options": [
+        "None",
+        "Infrequent",
+        "Frequent"
+      ],
+      "required": true,
+      "answer": null
+    },
+    {
+      "id": "age_sim_gambling",
+      "section": "4. iOS age rating",
+      "question": "Step 6 chance-based activities: simulated gambling",
+      "kind": "single choice",
+      "options": [
+        "None",
+        "Infrequent",
+        "Frequent"
+      ],
+      "required": true,
+      "answer": null
+    },
+    {
+      "id": "age_contests",
+      "section": "4. iOS age rating",
+      "question": "Contests",
+      "kind": "single choice",
+      "options": [
+        "None",
+        "Infrequent",
+        "Frequent"
+      ],
+      "required": true,
+      "answer": null
+    },
+    {
+      "id": "age_gambling",
+      "section": "4. iOS age rating",
+      "question": "Gambling (real-money wagering)",
+      "kind": "single choice",
+      "options": [
+        "No",
+        "Yes"
+      ],
+      "required": true,
+      "answer": null
+    },
+    {
+      "id": "age_lootbox",
+      "section": "4. iOS age rating",
+      "question": "Loot boxes",
+      "kind": "single choice",
+      "options": [
+        "No",
+        "Yes"
+      ],
+      "required": true,
+      "answer": null
+    },
+    {
+      "id": "age_override",
+      "section": "4. iOS age rating",
+      "question": "Step 7 age categories",
+      "kind": "single choice",
+      "options": [
+        "Not applicable",
+        "Made for Kids",
+        "Override to a higher age rating"
+      ],
+      "required": true,
+      "answer": null
+    },
+    {
+      "id": "ios_privacy_choices_url",
+      "section": "5. iOS App Privacy",
+      "question": "Privacy choices URL",
+      "kind": "url",
+      "required": false,
+      "answer": null
+    },
+    {
+      "id": "ios_collect",
+      "section": "5. iOS App Privacy",
+      "question": "Do you or your third-party partners (e.g. analytics tools, ad SDKs) collect data from this app?",
+      "kind": "single choice",
+      "options": [
+        "Yes, we collect data from this app",
+        "No, we do not collect data from this app"
+      ],
+      "required": true,
+      "answer": null
+    },
+    {
+      "id": "ios_types",
+      "section": "5. iOS App Privacy",
+      "question": "Which data is collected? Tick a type, then fill its columns",
+      "kind": "data type table",
+      "data_types": [
+        "Name",
+        "Email Address",
+        "Phone Number",
+        "Physical Address",
+        "Other User Contact Info",
+        "Health",
+        "Fitness",
+        "Payment Info",
+        "Credit Info",
+        "Other Financial Info",
+        "Precise Location",
+        "Coarse Location",
+        "Sensitive Info",
+        "Contacts",
+        "Emails or Text Messages",
+        "Photos or Videos",
+        "Audio Data",
+        "Gameplay Content",
+        "Customer Support",
+        "Other User Content",
+        "Browsing History",
+        "Search History",
+        "User ID",
+        "Device ID",
+        "Purchase History",
+        "Product Interaction",
+        "Advertising Data",
+        "Other Usage Data",
+        "Crash Data",
+        "Performance Data",
+        "Other Diagnostic Data",
+        "Environment Scanning",
+        "Hands",
+        "Head",
+        "Other Data Types"
+      ],
+      "columns": {
+        "purposes": {
+          "kind": "multiple choice",
+          "options": [
+            "Third-Party Advertising",
+            "Developer's Advertising or Marketing",
+            "Analytics",
+            "Product Personalization",
+            "App Functionality",
+            "Other Purposes"
+          ]
+        },
+        "linked": {
+          "kind": "single choice",
+          "options": [
+            "Yes",
+            "No"
+          ]
+        },
+        "tracking": {
+          "kind": "single choice",
+          "options": [
+            "Yes",
+            "No"
+          ]
+        }
+      },
+      "answer_format": "{ \"<data type>\": { \"<column>\": value, ... } }, listing only the data types collected",
+      "required": true,
+      "only_if": "when \"Do you or your third-party partners (e.g. analytics tools, ad SDKs) collect data from this app?\" is \"Yes, we collect data from this app\"",
+      "answer": null
+    },
+    {
+      "id": "ios_a11y",
+      "section": "6. iOS other",
+      "question": "Which accessibility features does the app support? (multiple, shown on the product page)",
+      "kind": "multiple choice",
+      "options": [
+        "VoiceOver",
+        "Voice Control",
+        "Larger Text",
+        "Dark Interface",
+        "Differentiate Without Color Alone",
+        "Sufficient Contrast",
+        "Reduced Motion",
+        "Captions",
+        "Audio Descriptions"
+      ],
+      "required": false,
+      "answer": null
+    },
+    {
+      "id": "ios_encryption",
+      "section": "6. iOS other",
+      "question": "Does the app use non-exempt encryption? (HTTPS only = No)",
+      "kind": "single choice",
+      "options": [
+        "Yes",
+        "No"
+      ],
+      "required": true,
+      "answer": null
+    },
+    {
+      "id": "ios_dsa_trader",
+      "section": "6. iOS other",
+      "question": "EU Digital Services Act trader status",
+      "kind": "single choice",
+      "options": [
+        "Not a trader",
+        "Trader"
+      ],
+      "required": true,
+      "answer": null
+    },
+    {
+      "id": "ios_china",
+      "section": "6. iOS other",
+      "question": "Mainland China (needs a security assessment report and AIGC statement)",
+      "kind": "single choice",
+      "options": [
+        "Not available in mainland China",
+        "Available (documents provided separately)"
+      ],
+      "required": true,
+      "answer": null
+    },
+    {
+      "id": "ios_regions",
+      "section": "6. iOS other",
+      "question": "Countries or regions",
+      "kind": "single choice",
+      "options": [
+        "All except mainland China",
+        "All",
+        "Specific"
+      ],
+      "required": true,
+      "answer": null
+    },
+    {
+      "id": "ios_regions_list",
+      "section": "6. iOS other",
+      "question": "Which countries or regions (comma separated)",
+      "kind": "text",
+      "required": true,
+      "only_if": "when \"Countries or regions\" is \"Specific\"",
+      "answer": null
+    },
+    {
+      "id": "review_name",
+      "section": "6. iOS other",
+      "question": "App Review contact name",
+      "kind": "text",
+      "required": true,
+      "answer": null
+    },
+    {
+      "id": "review_phone",
+      "section": "6. iOS other",
+      "question": "App Review contact phone",
+      "kind": "phone",
+      "required": true,
+      "answer": null
+    },
+    {
+      "id": "review_email",
+      "section": "6. iOS other",
+      "question": "App Review contact email",
+      "kind": "email",
+      "required": true,
+      "answer": null
+    },
+    {
+      "id": "review_notes",
+      "section": "6. iOS other",
+      "question": "Notes for the reviewer",
+      "kind": "text",
+      "required": false,
+      "answer": null
+    },
+    {
+      "id": "ios_release",
+      "section": "6. iOS other",
+      "question": "After approval",
+      "kind": "single choice",
+      "options": [
+        "Manual release",
+        "Automatic release"
+      ],
+      "required": true,
+      "answer": null
+    },
+    {
+      "id": "consent_play_create",
+      "section": "7. Legal statements (made in your name; pages you do not agree to stay drafts)",
+      "question": "Create the Play app: I accept the Developer Program Policies and US export laws (required to create a Play app)",
+      "kind": "single choice",
+      "options": [
+        "Agree",
+        "Do not agree"
+      ],
+      "required": true,
+      "answer": null
+    },
+    {
+      "id": "play_ai_assets",
+      "section": "7. Legal statements (made in your name; pages you do not agree to stay drafts)",
+      "question": "Play store listing: are the icon, feature graphic or screenshots AI-generated or AI-edited?",
+      "kind": "single choice",
+      "options": [
+        "Do not label the assets",
+        "Label as AI-generated"
+      ],
+      "note": "Play asks this when the store listing is saved",
+      "required": true,
+      "answer": null
+    },
+    {
+      "id": "consent_iarc_terms",
+      "section": "7. Legal statements (made in your name; pages you do not agree to stay drafts)",
+      "question": "I agree to the International Age Rating Coalition (IARC) Terms of Use (required for the Play content rating questionnaire)",
+      "kind": "single choice",
+      "options": [
+        "Agree",
+        "Do not agree"
+      ],
+      "required": true,
+      "answer": null
+    },
+    {
+      "id": "consent_kids_law",
+      "section": "7. Legal statements (made in your name; pages you do not agree to stay drafts)",
+      "question": "I guarantee that this app (including all APIs, SDKs and ads) complies with all applicable laws and regulations on children, such as COPPA and GDPR (required when target ages include 12 and under)",
+      "kind": "single choice",
+      "options": [
+        "Agree",
+        "Do not agree"
+      ],
+      "required": true,
+      "answer": null
+    },
+    {
+      "id": "consent_ios_privacy_publish",
+      "section": "7. Legal statements (made in your name; pages you do not agree to stay drafts)",
+      "question": "Publish iOS App Privacy: I confirm the answers are accurate and will update them when the app's data practices change (required before submitting)",
+      "kind": "single choice",
+      "options": [
+        "Agree",
+        "Do not agree"
+      ],
+      "required": true,
+      "answer": null
+    }
+  ]
+}

@@ -1,0 +1,385 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Store questionnaire</title>
+<style>
+  :root { --line:#d0d7de; --muted:#57606a; --bad:#cf222e; --ok:#1a7f37; --bg:#f6f8fa; }
+  * { box-sizing: border-box; }
+  body { font: 15px/1.6 system-ui, sans-serif; margin: 0; color:#1f2328; }
+  header { position: sticky; top: 0; background: #fff; border-bottom: 1px solid var(--line); padding: 10px 24px; display:flex; gap:12px; align-items:center; flex-wrap:wrap; z-index: 2; }
+  header h1 { font-size: 18px; margin: 0 12px 0 0; }
+  #status { margin-left:auto; font-weight: 600; }
+  #status.bad { color: var(--bad); } #status.ok { color: var(--ok); }
+  button { font: inherit; padding: 6px 14px; border: 1px solid var(--line); border-radius: 6px; background: #fff; cursor: pointer; }
+  button.primary { background: #1f883d; color: #fff; border-color: #1a7f37; }
+  main { max-width: 900px; margin: 0 auto; padding: 8px 24px 80px; }
+  nav { font-size: 13px; color: var(--muted); margin: 12px 0; }
+  nav a { margin-right: 10px; color: inherit; }
+  section { margin-top: 28px; }
+  section > h2 { font-size: 17px; border-bottom: 2px solid #1f2328; padding-bottom: 4px; }
+  .q { padding: 12px 14px; border: 1px solid var(--line); border-radius: 8px; margin: 10px 0; background:#fff; }
+  .q.missing { border-color: var(--bad); background: #fff5f5; }
+  .q.hidden { display: none; }
+  .q label.title { display:block; font-weight: 600; }
+  .req { color: var(--bad); margin-left: 4px; }
+  .note { color: var(--muted); font-size: 13px; margin: 2px 0 6px; }
+  .opts { display:flex; flex-wrap: wrap; gap: 4px 16px; margin-top: 4px; }
+  .opts label { display:flex; gap:6px; align-items:center; font-weight: normal; }
+  .grp { width: 100%; font-size: 13px; color: var(--muted); margin-top: 6px; }
+  input[type=text], input[type=url], input[type=email], input[type=tel], textarea, select { font: inherit; width: 100%; padding: 6px 8px; border: 1px solid var(--line); border-radius: 6px; }
+  textarea { min-height: 90px; }
+  .count { font-size: 12px; color: var(--muted); text-align: right; }
+  .count.over { color: var(--bad); font-weight: 600; }
+  table { width:100%; border-collapse: collapse; margin-top: 6px; font-size: 14px; }
+  td, th { border-top: 1px solid var(--line); padding: 6px 4px; vertical-align: top; text-align: left; }
+  th { font-size: 12px; color: var(--muted); font-weight: normal; }
+  td.name { white-space: nowrap; }
+  tr.off td:not(:first-child) * { visibility: hidden; }
+  .sub { display:flex; flex-wrap: wrap; gap: 2px 10px; }
+  .sub label { display:flex; gap:4px; align-items:center; }
+</style>
+</head>
+<body>
+</head>
+<body>
+<header>
+  <h1>Store questionnaire</h1>
+  <button class="primary" id="save">Save as JSON</button>
+  <button id="load">Open JSON…</button>
+  <input type="file" id="file" accept=".json" hidden>
+  <button id="reset">Clear</button>
+  <span id="status"></span>
+</header>
+<main>
+  <p class="note">Fill this in the browser. Answers are kept on this computer if you close the page halfway.
+  When done, press "Save as JSON" and put the file in your project's <code>store/forms/</code>, named after the
+  app slug (for example <code>myapp.json</code>). For the next app, "Open JSON", change what differs and save again.
+  A red box means a required answer is still missing.</p>
+  <nav id="nav"></nav>
+  <div id="form"></div>
+</main>
+<script>
+// ---- Questions (wording follows the App Store Connect and Play Console pages, 2026-12) ----
+const YN = ["Yes", "No"];
+const FREQ = ["None", "Infrequent", "Frequent"];
+const PLAY_PURPOSES = ["App functionality", "Analytics", "Developer communications", "Advertising or marketing", "Fraud prevention, security, and compliance", "Personalization", "Account management"];
+const APPLE_PURPOSES = ["Third-Party Advertising", "Developer's Advertising or Marketing", "Analytics", "Product Personalization", "App Functionality", "Other Purposes"];
+const IOS_CATEGORIES = ["Books", "Business", "Developer Tools", "Education", "Entertainment", "Finance", "Food & Drink", "Games", "Graphics & Design", "Health & Fitness", "Lifestyle", "Magazines & Newspapers", "Medical", "Music", "Navigation", "News", "Photo & Video", "Productivity", "Reference", "Shopping", "Social Networking", "Sports", "Stickers", "Travel", "Utilities", "Weather"];
+
+const SECTIONS = [
+ { id: "basic", title: "0. Basics", items: [
+  { id: "app_name", q: "App name", type: "text", max: 30 },
+  { id: "slug", q: "App slug (lowercase letters, digits, hyphens; used in file names)", type: "text", pattern: "^[a-z0-9-]+$" },
+  { id: "bundle_id", q: "iOS bundle ID", type: "text" },
+  { id: "package_name", q: "Android package name", type: "text" },
+  { id: "sku", q: "iOS SKU", type: "text" },
+  { id: "language", q: "Primary language", type: "radio", options: ["English", "Traditional Chinese", "Simplified Chinese", "Japanese"], def: "English" },
+  { id: "app_or_game", q: "App or game", type: "radio", options: ["App", "Game"], def: "App" },
+  { id: "price", q: "Free or paid", type: "radio", options: ["Free", "Paid"], def: "Free", note: "On Play, a free app cannot become paid after release" },
+  { id: "privacy_url", q: "Privacy policy URL", type: "url", note: "Required by both stores. A public https page (not a PDF) that says what data this app collects" },
+  { id: "support_url", q: "Support URL (iOS)", type: "url" },
+  { id: "marketing_url", q: "Marketing URL", type: "url", optional: true },
+  { id: "terms_url", q: "Terms of service URL (Play)", type: "url", optional: true },
+  { id: "copyright", q: "Copyright (iOS)", type: "text", note: "For example: 2026 Example Studio" },
+  { id: "contact_email", q: "Store contact email (Play, shown publicly)", type: "email" },
+  { id: "contact_phone", q: "Store contact phone (with country code, e.g. +15555550100)", type: "tel", optional: true },
+  { id: "contact_website", q: "Store contact website", type: "url", optional: true },
+ ]},
+ { id: "category", title: "1. Category", items: [
+  { id: "ios_category", q: "iOS primary category", type: "select", options: IOS_CATEGORIES },
+  { id: "ios_category_2", q: "iOS secondary category", type: "select", optional: true, options: IOS_CATEGORIES },
+  { id: "play_category", q: "Play category", type: "select", options: ["Tools", "Productivity", "Education", "Entertainment", "Art & Design", "Lifestyle", "Photography", "Business", "Music & Audio", "Social", "Communication", "Personalization", "Game: Casual", "Game: Puzzle", "Game: Arcade", "Game: Simulation", "Game: Strategy", "Game: Action", "Game: Educational"] },
+  { id: "external_marketing", q: "Allow Google to promote this app outside Google Play", type: "radio", options: YN, def: "Yes" },
+ ]},
+ { id: "listing", title: "2. Store text", items: [
+  { id: "ios_subtitle", q: "iOS subtitle", type: "text", max: 30, optional: true },
+  { id: "ios_promo", q: "iOS promotional text", type: "textarea", max: 170, optional: true },
+  { id: "ios_keywords", q: "iOS keywords (comma separated)", type: "text", max: 100 },
+  { id: "ios_description", q: "iOS description", type: "textarea", max: 4000 },
+  { id: "play_short", q: "Play short description", type: "text", max: 80 },
+  { id: "play_full", q: "Play full description", type: "textarea", max: 4000, note: "Leave empty to use the iOS description", optional: true },
+  { id: "assets_dir", q: "Folder with screenshots and icons", type: "text", note: "iOS: 1–10 per device size in ios/<device>/. Play: play/phone/ (2–8 shots), play/icon_512.png, play/feature_1024x500.png" },
+ ]},
+ { id: "play", title: "3. Play app content", items: [
+  { id: "play_ads", q: "3.2 Ads: Does your app contain ads? (including ads served by third-party ad networks)", type: "radio", options: ["Yes, my app contains ads", "No, my app does not contain ads"] },
+  { id: "play_restricted", q: "3.3 App access: Is any part of your app restricted?", type: "radio", options: YN,
+    note: "Yes: login, payment, invite code, PIN or 2-step verification, biometrics, or another device is needed. No: everything works without login or payment" },
+  { id: "play_access_note", q: "Login instructions for reviewers (do not put usernames or passwords here; you will be asked for them at run time)", type: "textarea", when: ["play_restricted", "Yes"] },
+  { id: "iarc_email", q: "3.4 Content rating: rating contact email", type: "email", note: "The IARC questionnaire appears after accepting its terms. The questions below are a summary; the console wording wins" },
+  { id: "iarc_type", q: "App category", type: "radio", options: ["Game", "Social or communication", "All other app types"] },
+  { id: "iarc_violence", q: "Violence", type: "radio", options: ["None", "Cartoon or fantasy", "Realistic"] },
+  { id: "iarc_fear", q: "Fear or horror", type: "radio", options: YN },
+  { id: "iarc_sex", q: "Sexuality or nudity", type: "radio", options: YN },
+  { id: "iarc_language", q: "Crude language or humor", type: "radio", options: YN },
+  { id: "iarc_drugs", q: "Alcohol, tobacco or drugs", type: "radio", options: YN },
+  { id: "iarc_gambling", q: "Simulated gambling", type: "radio", options: YN },
+  { id: "iarc_interact", q: "Users can interact or share content", type: "radio", options: YN },
+  { id: "iarc_location", q: "Shares the user's location with other users", type: "radio", options: YN },
+  { id: "iarc_purchase", q: "Digital goods can be purchased", type: "radio", options: YN },
+  { id: "iarc_web", q: "Unrestricted web browsing", type: "radio", options: YN },
+  { id: "iarc_news", q: "Is this a news app", type: "radio", options: YN },
+  { id: "audience_ages", q: "3.5 Target audience: target age groups (multiple)", type: "check", options: ["5 and under", "6-8", "9-12", "13-15", "16-17", "18 and over"] },
+  { id: "audience_appeal", q: "Could your store listing unintentionally appeal to children?", type: "radio", options: YN },
+  { id: "ds_collect", q: "3.6 Data safety: Does your app collect or share any of the required user data types?", type: "radio", options: YN },
+  { id: "ds_encrypted", q: "Is all of the user data collected by your app encrypted in transit?", type: "radio", options: YN, when: ["ds_collect", "Yes"] },
+  { id: "ds_accounts", q: "Which account creation methods does your app support? (multiple)", type: "check", when: ["ds_collect", "Yes"],
+    options: ["Username and password", "Username and other authentication", "Username, password and other authentication", "OAuth", "Other", "My app does not allow users to create an account"] },
+  { id: "ds_delete_url", q: "Account deletion URL", type: "url", when: ["ds_accounts", "*account"] },
+  { id: "ds_partial_delete", q: "Can users request that some or all of their data is deleted without deleting their account?", type: "radio", optional: true, when: ["ds_accounts", "*account"],
+    options: ["Yes", "No", "No, but user data is automatically deleted within 90 days"] },
+  { id: "ds_types", q: "Which data is collected or shared? Tick a type, then fill its columns", type: "play_types", when: ["ds_collect", "Yes"] },
+  { id: "play_adid", q: "3.7 Advertising ID: Does your app use advertising ID? (count SDKs in your app that use it)", type: "radio", options: YN },
+  { id: "play_adid_purposes", q: "Advertising ID purposes (multiple)", type: "check", options: PLAY_PURPOSES, when: ["play_adid", "Yes"] },
+  { id: "play_gov", q: "3.8 Government apps: Is your app developed by or on behalf of a government?", type: "radio", options: YN },
+  { id: "play_finance", q: "3.9 Financial features (multiple)", type: "check", exclusive: "My app doesn't provide any financial features", groups: {
+      "Banking and loans": ["Personal loans (direct lending)", "Loan facilitation", "Payday loans", "Banking services", "Lines of credit", "Earned wage access", "Microfinance banking"],
+      "Payments and transfers": ["Mobile payments and digital wallets", "Money transfer and wire services", "Purchase agreements", "Rewards, points and miles", "Buy now, pay later"],
+      "Trading and funds": ["Crypto wallets", "Crypto exchanges", "Tokenized digital assets (NFT) sales, trading and rewards", "Stock trading and portfolio management", "Crowdfunding and savings groups", "Prediction markets"],
+      "Support services": ["Credit monitoring and reporting", "Financial advice", "Insurance"],
+      "Other": ["Other", "My app doesn't provide any financial features"] } },
+  { id: "play_health", q: "3.10 Health features (multiple)", type: "check", exclusive: "My app does not have any health features", groups: {
+      "Health and fitness": ["Activity and fitness", "Nutrition and weight management", "Period tracking", "Sleep management", "Stress management, relaxation, mental acuity"],
+      "Medical": ["Diseases and conditions management", "Clinical decision support", "Disease prevention and public health", "Emergency and first aid", "Healthcare services and management", "Medical device apps", "Mental and behavioral health", "Medical reference and education", "Medication and treatment management", "Physical therapy and rehabilitation", "Reproductive and sexual health"],
+      "Human subjects research": ["Research, clinical trials and patient communities"],
+      "Other": ["Other", "My app does not have any health features"] } },
+  { id: "play_trader", q: "3.11 Your Play developer account is declared as a trader. Does your trader status apply to this app?", type: "radio",
+    options: ["Yes, my trader status applies to this app", "No, my trader status does not apply to this app"] },
+ ]},
+ { id: "age", title: "4. iOS age rating", items: [
+  ...["Parental controls", "Age assurance", "Unrestricted web access", "User-generated content", "Social media", "Social media disabled for users under 13", "Messaging and chat", "Location sharing", "Advertising"]
+     .map((n, i) => ({ id: "age_cap_" + i, q: "Step 1 features: " + n, type: "radio", options: ["No", "Yes"] })),
+  { id: "age_profanity", q: "Step 2 mature themes: profanity or crude humor", type: "radio", options: FREQ },
+  { id: "age_horror", q: "Horror or fear themes", type: "radio", options: FREQ },
+  { id: "age_drugs", q: "Alcohol, tobacco or drug use or references", type: "radio", options: FREQ },
+  { id: "age_dating", q: "Dating and relationships", type: "radio", options: ["No", "Yes"] },
+  { id: "age_medical", q: "Step 3 medical or wellness: medical or treatment information", type: "radio", options: FREQ },
+  { id: "age_wellness", q: "Health or wellness topics", type: "radio", options: ["No", "Yes"] },
+  { id: "age_suggestive", q: "Step 4 sexuality or nudity: mature or suggestive themes", type: "radio", options: FREQ },
+  { id: "age_sexual", q: "Sexual content or nudity", type: "radio", options: FREQ },
+  { id: "age_explicit", q: "Graphic sexual content and nudity", type: "radio", options: FREQ },
+  { id: "age_cartoon_violence", q: "Step 5 violence: cartoon or fantasy violence", type: "radio", options: FREQ },
+  { id: "age_real_violence", q: "Realistic violence", type: "radio", options: FREQ },
+  { id: "age_graphic_violence", q: "Prolonged graphic or sadistic realistic violence", type: "radio", options: FREQ },
+  { id: "age_weapons", q: "Guns or other weapons", type: "radio", options: FREQ },
+  { id: "age_sim_gambling", q: "Step 6 chance-based activities: simulated gambling", type: "radio", options: FREQ },
+  { id: "age_contests", q: "Contests", type: "radio", options: FREQ },
+  { id: "age_gambling", q: "Gambling (real-money wagering)", type: "radio", options: ["No", "Yes"] },
+  { id: "age_lootbox", q: "Loot boxes", type: "radio", options: ["No", "Yes"] },
+  { id: "age_override", q: "Step 7 age categories", type: "radio", options: ["Not applicable", "Made for Kids", "Override to a higher age rating"], def: "Not applicable" },
+ ]},
+ { id: "privacy", title: "5. iOS App Privacy", items: [
+  { id: "ios_privacy_choices_url", q: "Privacy choices URL", type: "url", optional: true },
+  { id: "ios_collect", q: "Do you or your third-party partners (e.g. analytics tools, ad SDKs) collect data from this app?", type: "radio",
+    options: ["Yes, we collect data from this app", "No, we do not collect data from this app"] },
+  { id: "ios_types", q: "Which data is collected? Tick a type, then fill its columns", type: "apple_types", when: ["ios_collect", "Yes, we collect data from this app"] },
+ ]},
+ { id: "ios_other", title: "6. iOS other", items: [
+  { id: "ios_a11y", q: "Which accessibility features does the app support? (multiple, shown on the product page)", type: "check", optional: true,
+    options: ["VoiceOver", "Voice Control", "Larger Text", "Dark Interface", "Differentiate Without Color Alone", "Sufficient Contrast", "Reduced Motion", "Captions", "Audio Descriptions"] },
+  { id: "ios_encryption", q: "Does the app use non-exempt encryption? (HTTPS only = No)", type: "radio", options: YN },
+  { id: "ios_dsa_trader", q: "EU Digital Services Act trader status", type: "radio", options: ["Not a trader", "Trader"] },
+  { id: "ios_china", q: "Mainland China (needs a security assessment report and AIGC statement)", type: "radio", options: ["Not available in mainland China", "Available (documents provided separately)"], def: "Not available in mainland China" },
+  { id: "ios_regions", q: "Countries or regions", type: "radio", options: ["All except mainland China", "All", "Specific"], def: "All except mainland China" },
+  { id: "ios_regions_list", q: "Which countries or regions (comma separated)", type: "text", when: ["ios_regions", "Specific"] },
+  { id: "review_name", q: "App Review contact name", type: "text" },
+  { id: "review_phone", q: "App Review contact phone", type: "tel" },
+  { id: "review_email", q: "App Review contact email", type: "email" },
+  { id: "review_notes", q: "Notes for the reviewer", type: "textarea", optional: true },
+  { id: "ios_release", q: "After approval", type: "radio", options: ["Manual release", "Automatic release"], def: "Manual release" },
+ ]},
+ { id: "consent", title: "7. Legal statements (made in your name; pages you do not agree to stay drafts)", items: [
+  { id: "consent_play_create", q: "Create the Play app: I accept the Developer Program Policies and US export laws (required to create a Play app)", type: "radio", options: ["Agree", "Do not agree"] },
+  { id: "play_ai_assets", q: "Play store listing: are the icon, feature graphic or screenshots AI-generated or AI-edited?", type: "radio",
+    options: ["Do not label the assets", "Label as AI-generated"], note: "Play asks this when the store listing is saved" },
+  { id: "consent_iarc_terms", q: "I agree to the International Age Rating Coalition (IARC) Terms of Use (required for the Play content rating questionnaire)", type: "radio", options: ["Agree", "Do not agree"] },
+  { id: "consent_kids_law", q: "I guarantee that this app (including all APIs, SDKs and ads) complies with all applicable laws and regulations on children, such as COPPA and GDPR (required when target ages include 12 and under)", type: "radio", options: ["Agree", "Do not agree"] },
+  { id: "consent_ios_privacy_publish", q: "Publish iOS App Privacy: I confirm the answers are accurate and will update them when the app's data practices change (required before submitting)", type: "radio", options: ["Agree", "Do not agree"] },
+ ]},
+];
+
+const PLAY_TYPES = { "Location": ["Approximate location", "Precise location"],
+  "Personal info": ["Name", "Email address", "User IDs", "Address", "Phone number", "Race and ethnicity", "Political or religious beliefs", "Sexual orientation", "Other info"],
+  "Financial info": ["User payment info", "Purchase history", "Credit score", "Other financial info"], "Health and fitness": ["Health info", "Fitness info"],
+  "Messages": ["Emails", "SMS or MMS", "Other in-app messages"], "Photos and videos": ["Photos", "Videos"],
+  "Audio files": ["Voice or sound recordings", "Music files", "Other audio files"], "Files and docs": ["Files and docs"], "Calendar": ["Calendar events"], "Contacts": ["Contacts"],
+  "App activity": ["App interactions", "In-app search history", "Installed apps", "Other user-generated content", "Other actions"],
+  "Web browsing": ["Web browsing history"], "App info and performance": ["Crash logs", "Diagnostics", "Other app performance data"], "Device or other IDs": ["Device or other IDs"] };
+const APPLE_TYPES = { "Contact Info": ["Name", "Email Address", "Phone Number", "Physical Address", "Other User Contact Info"], "Health & Fitness": ["Health", "Fitness"],
+  "Financial Info": ["Payment Info", "Credit Info", "Other Financial Info"], "Location": ["Precise Location", "Coarse Location"], "Sensitive Info": ["Sensitive Info"], "Contacts": ["Contacts"],
+  "User Content": ["Emails or Text Messages", "Photos or Videos", "Audio Data", "Gameplay Content", "Customer Support", "Other User Content"],
+  "Browsing History": ["Browsing History"], "Search History": ["Search History"], "Identifiers": ["User ID", "Device ID"],
+  "Usage Data": ["Purchase History", "Product Interaction", "Advertising Data", "Other Usage Data"], "Diagnostics": ["Crash Data", "Performance Data", "Other Diagnostic Data"],
+  "Surroundings": ["Environment Scanning"], "Body": ["Hands", "Head"], "Other Data": ["Other Data Types"] };
+const TYPE_TABLES = {
+  play_types: { types: PLAY_TYPES, cols: [
+    ["collected_or_shared", "Collected or shared", "check", ["Collected", "Shared"]], ["ephemeral", "Processed ephemerally", "radio", YN],
+    ["required", "Required or optional", "radio", ["Required", "Optional"]], ["purposes", "Purposes", "check", PLAY_PURPOSES]] },
+  apple_types: { types: APPLE_TYPES, cols: [
+    ["purposes", "Purposes", "check", APPLE_PURPOSES], ["linked", "Linked to the user's identity", "radio", YN], ["tracking", "Used for tracking", "radio", YN]] },
+};
+
+// ---- State ----
+const KEY = "store-first-launch-questionnaire";
+// localStorage can be unavailable (some file:// or sandboxed views); the form still works, it just will not autosave.
+const store = { get: k => { try { return localStorage.getItem(k); } catch { return null; } },
+  set: (k, v) => { try { localStorage.setItem(k, v); } catch {} }, del: k => { try { localStorage.removeItem(k); } catch {} } };
+const ALL = SECTIONS.flatMap(s => s.items);
+let A = JSON.parse(store.get(KEY) || "null") || Object.fromEntries(ALL.filter(i => i.def).map(i => [i.id, i.def]));
+const clean = v => typeof v === "string" ? v.trim() : v;
+const empty = v => v == null || v === "" || (Array.isArray(v) && !v.length) || (typeof v === "object" && !Array.isArray(v) && !Object.keys(v).length);
+
+function visible(item) {
+  if (!item.when) return true;
+  const [dep, want] = item.when;
+  const depItem = ALL.find(i => i.id === dep);
+  if (!visible(depItem)) return false;
+  const v = A[dep];
+  if (want.startsWith("*")) return Array.isArray(v) && v.some(x => !x.startsWith("My app does not allow") && x !== "");
+  return Array.isArray(v) ? v.includes(want) : v === want;
+}
+
+function problem(item) {
+  const v = A[item.id];
+  if (empty(v)) return item.optional ? "" : "Required";
+  if (item.max && typeof v === "string" && v.length > item.max) return `Longer than ${item.max} characters`;
+  if (item.pattern && !new RegExp(item.pattern).test(v)) return "Wrong format";
+  if (item.type === "url" && !/^https:\/\/\S+$/.test(v)) return "Must start with https://";
+  if (item.type === "email" && !/^\S+@\S+\.\S+$/.test(v)) return "Not a valid email address";
+  if (TYPE_TABLES[item.type]) {
+    for (const [t, row] of Object.entries(v))
+      for (const [c, label] of TYPE_TABLES[item.type].cols.map(c => [c[0], c[1]]))
+        if (empty(row[c])) return `"${t}": "${label}" is missing`;
+  }
+  return "";
+}
+
+// ---- Rendering ----
+const el = (tag, attrs = {}, ...kids) => { const e = document.createElement(tag); for (const [k, v] of Object.entries(attrs)) k === "class" ? e.className = v : e.setAttribute(k, v); e.append(...kids.filter(k => k != null)); return e; };
+
+function choice(name, type, options, value, onChange) {
+  const box = el("div", { class: "opts" });
+  for (const o of options) {
+    const input = el("input", { type, name });
+    input.checked = type === "radio" ? value === o : (value || []).includes(o);
+    input.onchange = () => onChange(o, input.checked);
+    box.append(el("label", {}, input, o));
+  }
+  return box;
+}
+
+function renderItem(item) {
+  const wrap = el("div", { class: "q", id: "q-" + item.id });
+  wrap.append(el("label", { class: "title", for: "i-" + item.id }, item.q || item.label, item.optional ? el("span", { class: "note" }, " (optional)") : el("span", { class: "req" }, "*")));
+  if (item.note) wrap.append(el("div", { class: "note" }, item.note));
+  const set = v => { A[item.id] = v; save(); refresh(); };
+  const t = item.type;
+  if (["text", "url", "email", "tel", "textarea"].includes(t)) {
+    const input = t === "textarea" ? el("textarea", { id: "i-" + item.id }) : el("input", { type: t, id: "i-" + item.id });
+    input.value = A[item.id] || "";
+    const count = item.max ? el("div", { class: "count" }) : null;
+    const upd = () => { if (count) { count.textContent = `${input.value.trim().length} / ${item.max}`; count.classList.toggle("over", input.value.trim().length > item.max); } };
+    input.oninput = () => { A[item.id] = clean(input.value); save(); upd(); refresh(); };
+    upd(); wrap.append(...[input, count].filter(Boolean));
+  } else if (t === "select") {
+    const s = el("select", { id: "i-" + item.id }, el("option", { value: "" }, "— choose —"), ...item.options.map(o => el("option", { value: o }, o)));
+    s.value = A[item.id] || ""; s.onchange = () => set(s.value); wrap.append(s);
+  } else if (t === "radio") {
+    wrap.append(choice(item.id, "radio", item.options, A[item.id], o => set(o)));
+  } else if (t === "check") {
+    const groups = item.groups || { "": item.options };
+    for (const [g, opts] of Object.entries(groups)) {
+      if (g) wrap.append(el("div", { class: "grp" }, g));
+      wrap.append(choice(item.id, "checkbox", opts, A[item.id], (o, on) => {
+        let v = (A[item.id] || []).filter(x => x !== o);
+        if (on) v = item.exclusive ? (o === item.exclusive ? [o] : [...v.filter(x => x !== item.exclusive), o]) : [...v, o];
+        set(v); render();
+      }));
+    }
+  } else if (TYPE_TABLES[t]) {
+    const spec = TYPE_TABLES[t];
+    const table = el("table", {}, el("tr", {}, el("th", {}, "Data type"), ...spec.cols.map(c => el("th", {}, c[1]))));
+    for (const [g, names] of Object.entries(spec.types)) {
+      table.append(el("tr", {}, el("th", { colspan: spec.cols.length + 1 }, g)));
+      for (const n of names) {
+        const rows = A[item.id] || {};
+        const on = !!rows[n];
+        const cb = el("input", { type: "checkbox" }); cb.checked = on;
+        cb.onchange = () => { const r = { ...(A[item.id] || {}) }; if (cb.checked) r[n] = {}; else delete r[n]; set(r); render(); };
+        const tr = el("tr", { class: on ? "" : "off" }, el("td", { class: "name" }, el("label", {}, cb, " " + n)));
+        for (const [key, , kind, opts] of spec.cols) {
+          const cur = on ? rows[n][key] : null;
+          const box = choice(`${item.id}-${n}-${key}`, kind === "radio" ? "radio" : "checkbox", opts, cur, (o, checked) => {
+            const r = { ...(A[item.id] || {}) }; const row = { ...r[n] };
+            row[key] = kind === "radio" ? o : [...(row[key] || []).filter(x => x !== o), ...(checked ? [o] : [])];
+            r[n] = row; set(r);
+          });
+          box.className = "sub"; tr.append(el("td", {}, box));
+        }
+        table.append(tr);
+      }
+    }
+    wrap.append(table);
+  }
+  wrap.append(el("div", { class: "note err" }));
+  return wrap;
+}
+
+function render() {
+  const y = scrollY, f = document.getElementById("form"); f.innerHTML = "";
+  for (const s of SECTIONS) f.append(el("section", { id: "s-" + s.id }, el("h2", {}, s.title), ...s.items.map(renderItem)));
+  refresh(); scrollTo(0, y);
+}
+
+function refresh() {
+  let missing = 0;
+  const perSection = {};
+  for (const s of SECTIONS) for (const item of s.items) {
+    const box = document.getElementById("q-" + item.id);
+    const show = visible(item);
+    box.classList.toggle("hidden", !show);
+    const p = show ? problem(item) : "";
+    box.classList.toggle("missing", !!p);
+    box.querySelector(".err").textContent = p ? "⚠ " + p : "";
+    if (p) { missing++; perSection[s.id] = (perSection[s.id] || 0) + 1; }
+  }
+  const st = document.getElementById("status");
+  st.textContent = missing ? `${missing} answers missing` : "All done";
+  st.className = missing ? "bad" : "ok";
+  document.getElementById("nav").replaceChildren(...SECTIONS.map(s => el("a", { href: "#s-" + s.id }, s.title + (perSection[s.id] ? ` (${perSection[s.id]})` : " ✓"))));
+}
+
+function save() { store.set(KEY, JSON.stringify(A)); }
+
+// Only answers that apply are exported, so the JSON never carries stale branches.
+function exportJSON() {
+  const answers = [], missing = [];
+  for (const s of SECTIONS) for (const item of s.items) {
+    if (!visible(item)) continue;
+    if (problem(item)) missing.push(`${s.title} | ${item.q}: ${problem(item)}`);
+    if (!empty(A[item.id])) answers.push({ id: item.id, section: s.title, question: item.q, answer: A[item.id] });
+  }
+  return {
+    format: "store-first-launch-questionnaire/1",
+    about: "First-launch questionnaire answers. question is the console question, answer is the option to pick (an array means several). Questions not listed do not apply.",
+    app: A.app_name || "", saved: new Date().toISOString().slice(0, 10), complete: !missing.length, missing, answers,
+  };
+}
+
+document.getElementById("save").onclick = () => {
+  const data = exportJSON();
+  if (!data.complete && !confirm(`${data.missing.length} answers are still missing. Save as a draft anyway?`)) return;
+  const a = el("a", { href: URL.createObjectURL(new Blob([JSON.stringify(data, null, 2)], { type: "application/json" })), download: (A.slug || "app") + ".json" });
+  a.click();
+};
+document.getElementById("load").onclick = () => document.getElementById("file").click();
+document.getElementById("file").onchange = async e => {
+  const data = JSON.parse(await e.target.files[0].text());
+  A = Array.isArray(data.answers) ? Object.fromEntries(data.answers.filter(x => !empty(x.answer)).map(x => [x.id, x.answer])) : (data.answers || {});
+  save(); render();
+};
+document.getElementById("reset").onclick = () => { if (confirm("Clear all answers?")) { store.del(KEY); A = {}; render(); } };
+render();
+</script>
+</body>
+</html>

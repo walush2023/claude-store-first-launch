@@ -1,0 +1,54 @@
+# Upload lanes. Each reads fastlane/<slug>/settings.json, which Claude writes from the questionnaire JSON
+# (store-first-launch skill, references/fastlane.md).
+#   fastlane ios upload slug:<slug>
+#   fastlane android upload slug:<slug>
+require "json"
+
+def settings(options)
+  slug = options[:slug] || UI.user_error!("pass slug:<app>")
+  JSON.parse(File.read(File.join(__dir__, slug, "settings.json")))
+end
+
+platform :ios do
+  desc "Upload App Store metadata, screenshots and, if given, the .ipa"
+  lane :upload do |options|
+    s = settings(options)
+    app_store_connect_api_key(
+      key_id: ENV.fetch("ASC_KEY_ID"),
+      issuer_id: ENV.fetch("ASC_ISSUER_ID"),
+      key_filepath: ENV.fetch("ASC_KEY_PATH")
+    )
+    deliver(
+      app_identifier: s["app_identifier"],
+      metadata_path: s["ios_metadata"],
+      screenshots_path: s["ios_screenshots"],
+      skip_screenshots: s["ios_screenshots"].nil?,
+      ipa: s["ipa"],
+      skip_binary_upload: s["ipa"].nil?,
+      submit_for_review: s["submit_for_review"],
+      automatic_release: s["automatic_release"] || false,
+      force: true,
+      run_precheck_before_submit: false,
+      submission_information: { export_compliance_uses_encryption: s["uses_encryption"] }
+    )
+  end
+end
+
+platform :android do
+  desc "Upload Play store listing, images and, if given, the .aab (draft: required for a new app)"
+  lane :upload do |options|
+    s = settings(options)
+    supply(
+      package_name: s["package_name"],
+      json_key: ENV.fetch("PLAY_JSON_KEY"),
+      metadata_path: s["play_metadata"],
+      aab: s["aab"],
+      skip_upload_aab: s["aab"].nil?,
+      skip_upload_apk: true,
+      skip_upload_images: s["play_images"].nil?,
+      skip_upload_screenshots: s["play_images"].nil?,
+      track: s["play_track"],
+      release_status: "draft"
+    )
+  end
+end

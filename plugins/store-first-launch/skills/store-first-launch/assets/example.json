@@ -1,0 +1,555 @@
+{
+  "format": "store-first-launch-questionnaire/1",
+  "about": "Example answers for a fictional app, in the format questionnaire.html exports.",
+  "app": "Pocket Abacus",
+  "saved": "2026-12-11",
+  "complete": true,
+  "missing": [],
+  "answers": [
+    {
+      "id": "app_name",
+      "section": "0. Basics",
+      "question": "App name",
+      "answer": "Pocket Abacus"
+    },
+    {
+      "id": "slug",
+      "section": "0. Basics",
+      "question": "App slug (lowercase letters, digits, hyphens; used in file names)",
+      "answer": "pocket-abacus"
+    },
+    {
+      "id": "bundle_id",
+      "section": "0. Basics",
+      "question": "iOS bundle ID",
+      "answer": "com.example.pocketabacus"
+    },
+    {
+      "id": "package_name",
+      "section": "0. Basics",
+      "question": "Android package name",
+      "answer": "com.example.pocketabacus"
+    },
+    {
+      "id": "sku",
+      "section": "0. Basics",
+      "question": "iOS SKU",
+      "answer": "pocket-abacus-001"
+    },
+    {
+      "id": "language",
+      "section": "0. Basics",
+      "question": "Primary language",
+      "answer": "English"
+    },
+    {
+      "id": "app_or_game",
+      "section": "0. Basics",
+      "question": "App or game",
+      "answer": "Game"
+    },
+    {
+      "id": "price",
+      "section": "0. Basics",
+      "question": "Free or paid",
+      "answer": "Free"
+    },
+    {
+      "id": "privacy_url",
+      "section": "0. Basics",
+      "question": "Privacy policy URL",
+      "answer": "https://example.com/pocket-abacus/privacy"
+    },
+    {
+      "id": "support_url",
+      "section": "0. Basics",
+      "question": "Support URL (iOS)",
+      "answer": "https://example.com/pocket-abacus/support"
+    },
+    {
+      "id": "copyright",
+      "section": "0. Basics",
+      "question": "Copyright (iOS)",
+      "answer": "2026 Example Studio"
+    },
+    {
+      "id": "contact_email",
+      "section": "0. Basics",
+      "question": "Store contact email (Play, shown publicly)",
+      "answer": "support@example.com"
+    },
+    {
+      "id": "contact_website",
+      "section": "0. Basics",
+      "question": "Store contact website",
+      "answer": "https://example.com"
+    },
+    {
+      "id": "ios_category",
+      "section": "1. Category",
+      "question": "iOS primary category",
+      "answer": "Games"
+    },
+    {
+      "id": "ios_category_2",
+      "section": "1. Category",
+      "question": "iOS secondary category",
+      "answer": "Education"
+    },
+    {
+      "id": "play_category",
+      "section": "1. Category",
+      "question": "Play category",
+      "answer": "Game: Educational"
+    },
+    {
+      "id": "external_marketing",
+      "section": "1. Category",
+      "question": "Allow Google to promote this app outside Google Play",
+      "answer": "Yes"
+    },
+    {
+      "id": "ios_subtitle",
+      "section": "2. Store text",
+      "question": "iOS subtitle",
+      "answer": "Learn to count with beads"
+    },
+    {
+      "id": "ios_promo",
+      "section": "2. Store text",
+      "question": "iOS promotional text",
+      "answer": "Slide the beads and solve quick sums. No ads, no accounts."
+    },
+    {
+      "id": "ios_keywords",
+      "section": "2. Store text",
+      "question": "iOS keywords (comma separated)",
+      "answer": "abacus,math,counting,kids,puzzle,numbers"
+    },
+    {
+      "id": "ios_description",
+      "section": "2. Store text",
+      "question": "iOS description",
+      "answer": "Pocket Abacus is a small math game. Slide the beads to build numbers and solve quick sums against the clock.\n\nNo ads, no accounts and no data collection."
+    },
+    {
+      "id": "play_short",
+      "section": "2. Store text",
+      "question": "Play short description",
+      "answer": "Slide the beads and solve quick sums."
+    },
+    {
+      "id": "assets_dir",
+      "section": "2. Store text",
+      "question": "Folder with screenshots and icons",
+      "answer": "store/assets/pocket-abacus"
+    },
+    {
+      "id": "play_ads",
+      "section": "3. Play app content",
+      "question": "3.2 Ads: Does your app contain ads? (including ads served by third-party ad networks)",
+      "answer": "No, my app does not contain ads"
+    },
+    {
+      "id": "play_restricted",
+      "section": "3. Play app content",
+      "question": "3.3 App access: Is any part of your app restricted?",
+      "answer": "No"
+    },
+    {
+      "id": "iarc_email",
+      "section": "3. Play app content",
+      "question": "3.4 Content rating: rating contact email",
+      "answer": "support@example.com"
+    },
+    {
+      "id": "iarc_type",
+      "section": "3. Play app content",
+      "question": "App category",
+      "answer": "Game"
+    },
+    {
+      "id": "iarc_violence",
+      "section": "3. Play app content",
+      "question": "Violence",
+      "answer": "None"
+    },
+    {
+      "id": "iarc_fear",
+      "section": "3. Play app content",
+      "question": "Fear or horror",
+      "answer": "No"
+    },
+    {
+      "id": "iarc_sex",
+      "section": "3. Play app content",
+      "question": "Sexuality or nudity",
+      "answer": "No"
+    },
+    {
+      "id": "iarc_language",
+      "section": "3. Play app content",
+      "question": "Crude language or humor",
+      "answer": "No"
+    },
+    {
+      "id": "iarc_drugs",
+      "section": "3. Play app content",
+      "question": "Alcohol, tobacco or drugs",
+      "answer": "No"
+    },
+    {
+      "id": "iarc_gambling",
+      "section": "3. Play app content",
+      "question": "Simulated gambling",
+      "answer": "No"
+    },
+    {
+      "id": "iarc_interact",
+      "section": "3. Play app content",
+      "question": "Users can interact or share content",
+      "answer": "No"
+    },
+    {
+      "id": "iarc_location",
+      "section": "3. Play app content",
+      "question": "Shares the user's location with other users",
+      "answer": "No"
+    },
+    {
+      "id": "iarc_purchase",
+      "section": "3. Play app content",
+      "question": "Digital goods can be purchased",
+      "answer": "No"
+    },
+    {
+      "id": "iarc_web",
+      "section": "3. Play app content",
+      "question": "Unrestricted web browsing",
+      "answer": "No"
+    },
+    {
+      "id": "iarc_news",
+      "section": "3. Play app content",
+      "question": "Is this a news app",
+      "answer": "No"
+    },
+    {
+      "id": "audience_ages",
+      "section": "3. Play app content",
+      "question": "3.5 Target audience: target age groups (multiple)",
+      "answer": [
+        "13-15",
+        "16-17",
+        "18 and over"
+      ]
+    },
+    {
+      "id": "audience_appeal",
+      "section": "3. Play app content",
+      "question": "Could your store listing unintentionally appeal to children?",
+      "answer": "No"
+    },
+    {
+      "id": "ds_collect",
+      "section": "3. Play app content",
+      "question": "3.6 Data safety: Does your app collect or share any of the required user data types?",
+      "answer": "No"
+    },
+    {
+      "id": "play_adid",
+      "section": "3. Play app content",
+      "question": "3.7 Advertising ID: Does your app use advertising ID? (count SDKs in your app that use it)",
+      "answer": "No"
+    },
+    {
+      "id": "play_gov",
+      "section": "3. Play app content",
+      "question": "3.8 Government apps: Is your app developed by or on behalf of a government?",
+      "answer": "No"
+    },
+    {
+      "id": "play_finance",
+      "section": "3. Play app content",
+      "question": "3.9 Financial features (multiple)",
+      "answer": [
+        "My app doesn't provide any financial features"
+      ]
+    },
+    {
+      "id": "play_health",
+      "section": "3. Play app content",
+      "question": "3.10 Health features (multiple)",
+      "answer": [
+        "My app does not have any health features"
+      ]
+    },
+    {
+      "id": "play_trader",
+      "section": "3. Play app content",
+      "question": "3.11 Your Play developer account is declared as a trader. Does your trader status apply to this app?",
+      "answer": "No, my trader status does not apply to this app"
+    },
+    {
+      "id": "age_cap_0",
+      "section": "4. iOS age rating",
+      "question": "Step 1 features: Parental controls",
+      "answer": "No"
+    },
+    {
+      "id": "age_cap_1",
+      "section": "4. iOS age rating",
+      "question": "Step 1 features: Age assurance",
+      "answer": "No"
+    },
+    {
+      "id": "age_cap_2",
+      "section": "4. iOS age rating",
+      "question": "Step 1 features: Unrestricted web access",
+      "answer": "No"
+    },
+    {
+      "id": "age_cap_3",
+      "section": "4. iOS age rating",
+      "question": "Step 1 features: User-generated content",
+      "answer": "No"
+    },
+    {
+      "id": "age_cap_4",
+      "section": "4. iOS age rating",
+      "question": "Step 1 features: Social media",
+      "answer": "No"
+    },
+    {
+      "id": "age_cap_5",
+      "section": "4. iOS age rating",
+      "question": "Step 1 features: Social media disabled for users under 13",
+      "answer": "No"
+    },
+    {
+      "id": "age_cap_6",
+      "section": "4. iOS age rating",
+      "question": "Step 1 features: Messaging and chat",
+      "answer": "No"
+    },
+    {
+      "id": "age_cap_7",
+      "section": "4. iOS age rating",
+      "question": "Step 1 features: Location sharing",
+      "answer": "No"
+    },
+    {
+      "id": "age_cap_8",
+      "section": "4. iOS age rating",
+      "question": "Step 1 features: Advertising",
+      "answer": "No"
+    },
+    {
+      "id": "age_profanity",
+      "section": "4. iOS age rating",
+      "question": "Step 2 mature themes: profanity or crude humor",
+      "answer": "None"
+    },
+    {
+      "id": "age_horror",
+      "section": "4. iOS age rating",
+      "question": "Horror or fear themes",
+      "answer": "None"
+    },
+    {
+      "id": "age_drugs",
+      "section": "4. iOS age rating",
+      "question": "Alcohol, tobacco or drug use or references",
+      "answer": "None"
+    },
+    {
+      "id": "age_dating",
+      "section": "4. iOS age rating",
+      "question": "Dating and relationships",
+      "answer": "No"
+    },
+    {
+      "id": "age_medical",
+      "section": "4. iOS age rating",
+      "question": "Step 3 medical or wellness: medical or treatment information",
+      "answer": "None"
+    },
+    {
+      "id": "age_wellness",
+      "section": "4. iOS age rating",
+      "question": "Health or wellness topics",
+      "answer": "No"
+    },
+    {
+      "id": "age_suggestive",
+      "section": "4. iOS age rating",
+      "question": "Step 4 sexuality or nudity: mature or suggestive themes",
+      "answer": "None"
+    },
+    {
+      "id": "age_sexual",
+      "section": "4. iOS age rating",
+      "question": "Sexual content or nudity",
+      "answer": "None"
+    },
+    {
+      "id": "age_explicit",
+      "section": "4. iOS age rating",
+      "question": "Graphic sexual content and nudity",
+      "answer": "None"
+    },
+    {
+      "id": "age_cartoon_violence",
+      "section": "4. iOS age rating",
+      "question": "Step 5 violence: cartoon or fantasy violence",
+      "answer": "None"
+    },
+    {
+      "id": "age_real_violence",
+      "section": "4. iOS age rating",
+      "question": "Realistic violence",
+      "answer": "None"
+    },
+    {
+      "id": "age_graphic_violence",
+      "section": "4. iOS age rating",
+      "question": "Prolonged graphic or sadistic realistic violence",
+      "answer": "None"
+    },
+    {
+      "id": "age_weapons",
+      "section": "4. iOS age rating",
+      "question": "Guns or other weapons",
+      "answer": "None"
+    },
+    {
+      "id": "age_sim_gambling",
+      "section": "4. iOS age rating",
+      "question": "Step 6 chance-based activities: simulated gambling",
+      "answer": "None"
+    },
+    {
+      "id": "age_contests",
+      "section": "4. iOS age rating",
+      "question": "Contests",
+      "answer": "None"
+    },
+    {
+      "id": "age_gambling",
+      "section": "4. iOS age rating",
+      "question": "Gambling (real-money wagering)",
+      "answer": "No"
+    },
+    {
+      "id": "age_lootbox",
+      "section": "4. iOS age rating",
+      "question": "Loot boxes",
+      "answer": "No"
+    },
+    {
+      "id": "age_override",
+      "section": "4. iOS age rating",
+      "question": "Step 7 age categories",
+      "answer": "Not applicable"
+    },
+    {
+      "id": "ios_collect",
+      "section": "5. iOS App Privacy",
+      "question": "Do you or your third-party partners (e.g. analytics tools, ad SDKs) collect data from this app?",
+      "answer": "No, we do not collect data from this app"
+    },
+    {
+      "id": "ios_a11y",
+      "section": "6. iOS other",
+      "question": "Which accessibility features does the app support? (multiple, shown on the product page)",
+      "answer": [
+        "Dark Interface",
+        "Larger Text"
+      ]
+    },
+    {
+      "id": "ios_encryption",
+      "section": "6. iOS other",
+      "question": "Does the app use non-exempt encryption? (HTTPS only = No)",
+      "answer": "No"
+    },
+    {
+      "id": "ios_dsa_trader",
+      "section": "6. iOS other",
+      "question": "EU Digital Services Act trader status",
+      "answer": "Not a trader"
+    },
+    {
+      "id": "ios_china",
+      "section": "6. iOS other",
+      "question": "Mainland China (needs a security assessment report and AIGC statement)",
+      "answer": "Not available in mainland China"
+    },
+    {
+      "id": "ios_regions",
+      "section": "6. iOS other",
+      "question": "Countries or regions",
+      "answer": "All except mainland China"
+    },
+    {
+      "id": "review_name",
+      "section": "6. iOS other",
+      "question": "App Review contact name",
+      "answer": "Alex Example"
+    },
+    {
+      "id": "review_phone",
+      "section": "6. iOS other",
+      "question": "App Review contact phone",
+      "answer": "+15555550100"
+    },
+    {
+      "id": "review_email",
+      "section": "6. iOS other",
+      "question": "App Review contact email",
+      "answer": "review@example.com"
+    },
+    {
+      "id": "review_notes",
+      "section": "6. iOS other",
+      "question": "Notes for the reviewer",
+      "answer": "No login needed. Tap Play to start a round."
+    },
+    {
+      "id": "ios_release",
+      "section": "6. iOS other",
+      "question": "After approval",
+      "answer": "Manual release"
+    },
+    {
+      "id": "consent_play_create",
+      "section": "7. Legal statements (made in your name; pages you do not agree to stay drafts)",
+      "question": "Create the Play app: I accept the Developer Program Policies and US export laws (required to create a Play app)",
+      "answer": "Agree"
+    },
+    {
+      "id": "play_ai_assets",
+      "section": "7. Legal statements (made in your name; pages you do not agree to stay drafts)",
+      "question": "Play store listing: are the icon, feature graphic or screenshots AI-generated or AI-edited?",
+      "answer": "Do not label the assets"
+    },
+    {
+      "id": "consent_iarc_terms",
+      "section": "7. Legal statements (made in your name; pages you do not agree to stay drafts)",
+      "question": "I agree to the International Age Rating Coalition (IARC) Terms of Use (required for the Play content rating questionnaire)",
+      "answer": "Agree"
+    },
+    {
+      "id": "consent_kids_law",
+      "section": "7. Legal statements (made in your name; pages you do not agree to stay drafts)",
+      "question": "I guarantee that this app (including all APIs, SDKs and ads) complies with all applicable laws and regulations on children, such as COPPA and GDPR (required when target ages include 12 and under)",
+      "answer": "Do not agree"
+    },
+    {
+      "id": "consent_ios_privacy_publish",
+      "section": "7. Legal statements (made in your name; pages you do not agree to stay drafts)",
+      "question": "Publish iOS App Privacy: I confirm the answers are accurate and will update them when the app's data practices change (required before submitting)",
+      "answer": "Agree"
+    }
+  ]
+}

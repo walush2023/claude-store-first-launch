@@ -1,0 +1,6 @@
+{
+  "name": "store-first-launch",
+  "version": "1.0.0",
+  "description": "Create a new app on App Store Connect and Google Play and fill every first-launch web form with Claude in Chrome, from a questionnaire answers JSON. fastlane uploads text, screenshots and builds.",
+  "author": { "name": "store-first-launch contributors" }
+}
