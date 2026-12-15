@@ -3,8 +3,9 @@
 `PLAY` = `https://play.google.com/console/u/0/developers/{google_developer_id}/app/{google_app_id}/`
 `ASC` = `https://appstoreconnect.apple.com/apps/{apple_app_id}/distribution/`
 
-The consoles follow the account language. Labels below are the English UI; in another language, match by meaning.
-Material icons put words like `check_circle` into innerText, so allow `[\s\S]{0,40}` between a label and its value.
+The consoles follow the account language. Labels below are the English UI; zh-TW labels are in
+`assets/i18n/zh-Hant.json` (`console` for buttons and pages, `ui` for answer texts). The helpers accept both:
+`H.press(["Save", "儲存"])`. Material icons put words like `check_circle` into innerText; `H.txt` drops them.
 
 ## Create apps
 
@@ -25,6 +26,9 @@ Description = `app_name`, Bundle ID Explicit = `bundle_id` → Continue → Regi
   - `userAccessFull`
 - If the bundle id is not in the list, cancel and register it first.
 - Press Create. The URL `apps/<id>/` gives `apple_app_id`.
+- **Name taken**: an error under the name field (en "already being used", zh-TW "已被使用"). Replace `name`
+  with the next entry of `ios_name_alts` and press Create again; keep the other fields. Write the name that
+  worked to state `ios_name`. All taken: cancel, report `needs_answer ios_name_alts`, continue with Play.
 
 **Play create** (`https://play.google.com/console/u/0/developers/{dev}/create-new-app`; keys app_name,
 package_name, app_or_game, price, consent_play_create)
@@ -80,8 +84,13 @@ Save stays disabled when nothing changed, which means the page is `unchanged`. A
 - With data collected: answer per `ds_types` (types, collected/shared, ephemeral, required/optional,
   purposes), plus ds_encrypted, ds_accounts, ds_delete_url and ds_partial_delete.
 
+**Countries / regions** (`PLAY + tracks/production`, tab Countries / regions; play_regions, play_regions_list)
+- "N countries / regions" with the expected N means `unchanged`.
+- Add countries / regions → in the dialog `H.regions()` for all, or `H.regions({only: play_regions_list})` →
+  Add / Save. Play has no mainland China, so "All" needs no exclusion.
+
 **Store settings** (`PLAY + store-settings`; play_category, contact_email, contact_website, external_marketing)
-- The first Edit is the category: app/game dropdown, then the category.
+- The first Edit is the category: `H.choose` the app/game dropdown, then the category dropdown.
 - The second Edit is the contact details.
 - The store listing save asks whether images are AI-generated (play_ai_assets). With fastlane uploading the
   listing, this may show up on the Publishing overview instead.
@@ -91,6 +100,10 @@ Save stays disabled when nothing changed, which means the page is `unchanged`. A
 **App Information** (`ASC + info`; ios_category, ios_category_2)
 - Selects `#primaryCategory` and `#secondaryCategory`, matched by option text → Save.
 - ASC enables Save right after load, so compare the values first.
+
+**Content Rights** (same page; ios_content_rights)
+- "Set Up Content Rights Information" → pick the answer → Done → Save. A stated answer under the heading
+  means `unchanged`. App Review is blocked until this is set.
 
 **Age Rating** (same page; age_*, age_override)
 - The Age Rating section loads about 8 s late, so wait for it.
@@ -109,9 +122,10 @@ consent_ios_privacy_publish)
 **Pricing and Availability** (`ASC + pricing`; price, ios_regions, ios_regions_list)
 - Current Price plus "N countries or regions" means `unchanged`. A free app shows no "Free" text.
 - Price: Add Pricing → base country United States → price $0.00 (free) → Next → Next → Confirm.
-- Availability: Set Availability → specific countries or regions → select all → untick excluded regions
-  (e.g. mainland China per ios_regions) → Next → Confirm → Save.
-- The dropdowns are custom: use `find` refs and clicks, not JS values.
+- Availability: Set Availability → specific countries or regions → in the dialog one
+  `H.regions({exclude: ["China mainland", "中國大陸"]})` (per ios_regions; `{only: [...]}` for Specific)
+  → Next → Confirm → Save. Check the returned count (about 174 of 175 for "All except mainland China").
+- The dropdowns are custom: `H.choose`, or `find` refs and clicks, not JS values.
 
 **App Compliance** (`https://appstoreconnect.apple.com/apps/{apple}/distribution/app-compliance`;
 ios_dsa_trader, ios_china)
@@ -122,4 +136,5 @@ ios_dsa_trader, ios_china)
 - Untick `#appStoreReviewDetails_demoAccountRequired` unless a demo account is needed. The user types demo
   credentials.
 - Release radio `#MANUAL` when ios_release is Manual release → Save.
+- If the page never finishes loading (spinner after 20 s), navigate to the URL again once; then mark `manual`.
 - Text, screenshots and review contact come from fastlane.

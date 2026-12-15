@@ -1,11 +1,37 @@
-// Builds template.json, the blank questionnaire Claude fills in, from the questions in questionnaire.html
-// so the two never drift apart.  Run: node make_template.js
+// Run after changing questions or translations:  node make_template.js
+// 1. Copies i18n/*.json into questionnaire.html (between /*I18N*/ and /*END*/) and lists untranslated texts.
+// 2. Builds template.json, the blank questionnaire Claude fills in, so the two never drift apart.
 const fs = require("fs");
 const path = require("path");
 
-const html = fs.readFileSync(path.join(__dirname, "questionnaire.html"), "utf8");
-const src = html.slice(html.indexOf("<script>") + 8, html.indexOf("// ---- State ----"));
+const qPath = path.join(__dirname, "questionnaire.html");
+let html = fs.readFileSync(qPath, "utf8");
+const src = html.slice(html.indexOf("<script>") + 8, html.indexOf("// ---- Languages ----"));
 const { SECTIONS, TYPE_TABLES } = new Function(src + "; return { SECTIONS, TYPE_TABLES };")();
+
+// ---- Translations ----
+const texts = new Set();
+const addT = s => s && texts.add(s);
+for (const s of SECTIONS) { addT(s.title); for (const i of s.items) {
+  addT(i.q); addT(i.note); (i.options || []).forEach(addT);
+  if (i.groups) for (const [g, o] of Object.entries(i.groups)) { addT(g); o.forEach(addT); } } }
+for (const t of Object.values(TYPE_TABLES)) {
+  for (const [g, names] of Object.entries(t.types)) { addT(g); names.forEach(addT); }
+  for (const c of t.cols) { addT(c[1]); c[3].forEach(addT); } }
+for (const m of html.matchAll(/data-t>([\s\S]*?)<\/(?:p|h1|button)>/g)) addT(m[1]);
+for (const m of html.matchAll(/\bT\("((?:[^"\\]|\\.)*)"/g)) addT(JSON.parse('"' + m[1] + '"'));
+const I18N = {};
+const dir = path.join(__dirname, "i18n");
+for (const f of fs.existsSync(dir) ? fs.readdirSync(dir).filter(f => f.endsWith(".json")) : []) {
+  const d = JSON.parse(fs.readFileSync(path.join(dir, f), "utf8"));
+  const code = f.replace(/\.json$/, "");
+  I18N[code] = { name: d.name, ui: d.ui };
+  const missing = [...texts].filter(t => !(t in d.ui));
+  console.log(`i18n/${f}: ${texts.size - missing.length}/${texts.size} translated` + (missing.length ? "\n  missing: " + missing.join("\n  missing: ") : ""));
+}
+html = html.replace(/\/\*I18N\*\/[\s\S]*?\/\*END\*\//, () => "/*I18N*/" + JSON.stringify(I18N) + "/*END*/");
+fs.writeFileSync(qPath, html);
+
 const ALL = SECTIONS.flatMap(s => s.items);
 
 const KIND = { radio: "single choice", select: "single choice", check: "multiple choice", text: "text", textarea: "text", url: "url", email: "email", tel: "phone" };

@@ -19,6 +19,15 @@
       "answer": null
     },
     {
+      "id": "ios_name_alts",
+      "section": "0. Basics",
+      "question": "Backup App Store names, best first (comma separated)",
+      "kind": "text",
+      "note": "App Store names are unique across all apps. If the name is taken, the next backup is used without asking. Each at most 30 characters",
+      "required": true,
+      "answer": null
+    },
+    {
       "id": "slug",
       "section": "0. Basics",
       "question": "App slug (lowercase letters, digits, hyphens; used in file names)",
@@ -1251,7 +1260,7 @@
     },
     {
       "id": "ios_a11y",
-      "section": "6. iOS other",
+      "section": "6. Release, regions and review",
       "question": "Which accessibility features does the app support? (multiple, shown on the product page)",
       "kind": "multiple choice",
       "options": [
@@ -1270,7 +1279,7 @@
     },
     {
       "id": "ios_encryption",
-      "section": "6. iOS other",
+      "section": "6. Release, regions and review",
       "question": "Does the app use non-exempt encryption? (HTTPS only = No)",
       "kind": "single choice",
       "options": [
@@ -1282,7 +1291,7 @@
     },
     {
       "id": "ios_dsa_trader",
-      "section": "6. iOS other",
+      "section": "6. Release, regions and review",
       "question": "EU Digital Services Act trader status",
       "kind": "single choice",
       "options": [
@@ -1293,8 +1302,20 @@
       "answer": null
     },
     {
+      "id": "ios_content_rights",
+      "section": "6. Release, regions and review",
+      "question": "Content rights: Does your app contain, show, or access third-party content?",
+      "kind": "single choice",
+      "options": [
+        "No, it does not contain, show, or access third-party content",
+        "Yes, it contains, shows, or accesses third-party content, and I have the necessary rights"
+      ],
+      "required": true,
+      "answer": null
+    },
+    {
       "id": "ios_china",
-      "section": "6. iOS other",
+      "section": "6. Release, regions and review",
       "question": "Mainland China (needs a security assessment report and AIGC statement)",
       "kind": "single choice",
       "options": [
@@ -1306,7 +1327,7 @@
     },
     {
       "id": "ios_regions",
-      "section": "6. iOS other",
+      "section": "6. Release, regions and review",
       "question": "Countries or regions",
       "kind": "single choice",
       "options": [
@@ -1319,7 +1340,7 @@
     },
     {
       "id": "ios_regions_list",
-      "section": "6. iOS other",
+      "section": "6. Release, regions and review",
       "question": "Which countries or regions (comma separated)",
       "kind": "text",
       "required": true,
@@ -1327,8 +1348,43 @@
       "answer": null
     },
     {
+      "id": "play_regions",
+      "section": "6. Release, regions and review",
+      "question": "Play countries or regions",
+      "kind": "single choice",
+      "options": [
+        "All available countries or regions",
+        "Specific"
+      ],
+      "required": true,
+      "answer": null
+    },
+    {
+      "id": "play_regions_list",
+      "section": "6. Release, regions and review",
+      "question": "Which Play countries or regions (comma separated)",
+      "kind": "text",
+      "required": true,
+      "only_if": "when \"Play countries or regions\" is \"Specific\"",
+      "answer": null
+    },
+    {
+      "id": "play_first_track",
+      "section": "6. Release, regions and review",
+      "question": "First Play build goes to",
+      "kind": "single choice",
+      "options": [
+        "Internal testing",
+        "Closed testing",
+        "Production"
+      ],
+      "note": "Until the app has been published once, Play accepts only draft releases. fastlane uploads the build as a draft; you start the rollout in Play Console",
+      "required": true,
+      "answer": null
+    },
+    {
       "id": "review_name",
-      "section": "6. iOS other",
+      "section": "6. Release, regions and review",
       "question": "App Review contact name",
       "kind": "text",
       "required": true,
@@ -1336,7 +1392,7 @@
     },
     {
       "id": "review_phone",
-      "section": "6. iOS other",
+      "section": "6. Release, regions and review",
       "question": "App Review contact phone",
       "kind": "phone",
       "required": true,
@@ -1344,7 +1400,7 @@
     },
     {
       "id": "review_email",
-      "section": "6. iOS other",
+      "section": "6. Release, regions and review",
       "question": "App Review contact email",
       "kind": "email",
       "required": true,
@@ -1352,7 +1408,7 @@
     },
     {
       "id": "review_notes",
-      "section": "6. iOS other",
+      "section": "6. Release, regions and review",
       "question": "Notes for the reviewer",
       "kind": "text",
       "required": false,
@@ -1360,7 +1416,7 @@
     },
     {
       "id": "ios_release",
-      "section": "6. iOS other",
+      "section": "6. Release, regions and review",
       "question": "After approval",
       "kind": "single choice",
       "options": [

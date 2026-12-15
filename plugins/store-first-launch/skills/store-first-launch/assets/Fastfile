@@ -47,8 +47,9 @@ platform :android do
       skip_upload_apk: true,
       skip_upload_images: s["play_images"].nil?,
       skip_upload_screenshots: s["play_images"].nil?,
-      track: s["play_track"],
-      release_status: "draft"
+      track: s["play_track"] || "internal",
+      # A never-published app accepts only draft releases; switch to "completed" after the first release.
+      release_status: s["play_release_status"] || "draft"
     )
   end
 end

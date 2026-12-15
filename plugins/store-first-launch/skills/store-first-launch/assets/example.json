@@ -13,6 +13,12 @@
       "answer": "Pocket Abacus"
     },
     {
+      "id": "ios_name_alts",
+      "section": "0. Basics",
+      "question": "Backup App Store names, best first (comma separated)",
+      "answer": "Pocket Abacus Classic, Abacus Pocket"
+    },
+    {
       "id": "slug",
       "section": "0. Basics",
       "question": "App slug (lowercase letters, digits, hyphens; used in file names)",
@@ -460,7 +466,7 @@
     },
     {
       "id": "ios_a11y",
-      "section": "6. iOS other",
+      "section": "6. Release, regions and review",
       "question": "Which accessibility features does the app support? (multiple, shown on the product page)",
       "answer": [
         "Dark Interface",
@@ -469,55 +475,73 @@
     },
     {
       "id": "ios_encryption",
-      "section": "6. iOS other",
+      "section": "6. Release, regions and review",
       "question": "Does the app use non-exempt encryption? (HTTPS only = No)",
       "answer": "No"
     },
     {
       "id": "ios_dsa_trader",
-      "section": "6. iOS other",
+      "section": "6. Release, regions and review",
       "question": "EU Digital Services Act trader status",
       "answer": "Not a trader"
     },
     {
+      "id": "ios_content_rights",
+      "section": "6. Release, regions and review",
+      "question": "Content rights: Does your app contain, show, or access third-party content?",
+      "answer": "No, it does not contain, show, or access third-party content"
+    },
+    {
       "id": "ios_china",
-      "section": "6. iOS other",
+      "section": "6. Release, regions and review",
       "question": "Mainland China (needs a security assessment report and AIGC statement)",
       "answer": "Not available in mainland China"
     },
     {
       "id": "ios_regions",
-      "section": "6. iOS other",
+      "section": "6. Release, regions and review",
       "question": "Countries or regions",
       "answer": "All except mainland China"
     },
     {
+      "id": "play_regions",
+      "section": "6. Release, regions and review",
+      "question": "Play countries or regions",
+      "answer": "All available countries or regions"
+    },
+    {
+      "id": "play_first_track",
+      "section": "6. Release, regions and review",
+      "question": "First Play build goes to",
+      "answer": "Internal testing"
+    },
+    {
       "id": "review_name",
-      "section": "6. iOS other",
+      "section": "6. Release, regions and review",
       "question": "App Review contact name",
       "answer": "Alex Example"
     },
     {
       "id": "review_phone",
-      "section": "6. iOS other",
+      "section": "6. Release, regions and review",
       "question": "App Review contact phone",
       "answer": "+15555550100"
     },
     {
       "id": "review_email",
-      "section": "6. iOS other",
+      "section": "6. Release, regions and review",
       "question": "App Review contact email",
       "answer": "review@example.com"
     },
     {
       "id": "review_notes",
-      "section": "6. iOS other",
+      "section": "6. Release, regions and review",
       "question": "Notes for the reviewer",
       "answer": "No login needed. Tap Play to start a round."
     },
     {
       "id": "ios_release",
-      "section": "6. iOS other",
+      "section": "6. Release, regions and review",
       "question": "After approval",
       "answer": "Manual release"
     },

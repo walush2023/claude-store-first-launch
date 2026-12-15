@@ -23,7 +23,7 @@ store/fastlane/<slug>/
     copyright.txt                         copyright
     primary_category.txt                  ios_category as an ASC code (table below)
     secondary_category.txt                ios_category_2 as an ASC code
-    <asc-locale>/name.txt subtitle.txt promotional_text.txt description.txt keywords.txt
+    <asc-locale>/name.txt (state ios_name, else app_name) subtitle.txt promotional_text.txt description.txt keywords.txt
              support_url.txt marketing_url.txt privacy_url.txt      (skip empty answers)
     review_information/first_name.txt last_name.txt phone_number.txt email_address.txt notes.txt
                        demo_required.txt ("false")
@@ -46,12 +46,17 @@ store/fastlane/<slug>/
   "app_identifier": "<bundle_id>", "package_name": "<package_name>",
   "ios_metadata": "<abs path>/ios_metadata", "play_metadata": "<abs path>/play_metadata",
   "ios_screenshots": "<abs path or null>", "play_images": "<abs path to images or null>",
-  "ipa": null, "aab": null, "play_track": "internal",
+  "ipa": null, "aab": null,
+  "play_track": <play_first_track: Internal testing → "internal", Closed testing → "alpha", Production → "production">,
+  "play_release_status": "draft",
   "submit_for_review": false,
   "uses_encryption": <ios_encryption == "Yes">,
   "automatic_release": <ios_release == "Automatic release">
 }
 ```
+
+`play_release_status` stays `"draft"` until the app has been published once: Play rejects any other status
+for a new app ("Only releases with status draft may be created on draft app").
 
 ## ASC category codes
 
